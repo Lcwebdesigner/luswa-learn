@@ -112,9 +112,54 @@ int main(void) {
 const done=()=>{try{return JSON.parse(localStorage.getItem("done"))||[]}catch(e){return []}};
 const app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+// Practice exam: [question, correct answer, wrong, wrong]
+const exam=[
+["Where does a C program start running?","main()","printf()","#include"],
+["What ends most C statements?",";",":","."],
+["Which header declares printf()?","stdio.h","string.h","stdlib.h"],
+["Which format prints an int?","%d","%s","%f"],
+["Which type stores a single character?","char","int","float"],
+["What is 7 / 2 with two ints?","3","3.5","4"],
+["What does % give?","The remainder","A percentage","The quotient"],
+["Which operator tests equality?","==","=","!="],
+["Which loop always runs at least once?","do while","for","while"],
+["What does break do in a loop?","Leaves the loop","Skips one round","Restarts it"],
+["What is a void function's return value?","It returns no value","Zero","One"],
+["In int a[5], what is the last index?","4","5","6"],
+["What ends a C string?","A null character","A full stop","A newline"],
+["Which function compares two strings?","strcmp()","strlen()","strcpy()"],
+["What does a pointer store?","An address","A file name","A loop count"],
+["Which operator reads the value a pointer points to?","*","&amp;","%"],
+["With a pointer to a struct, how do you reach a member?","-&gt;","::","#"],
+["What does malloc() return if it fails?","NULL","-1","An empty string"],
+["What must you call after using malloc() memory?","free()","fclose()","exit()"],
+["Which fopen mode adds to the end of a file?","a","r","w"]
+];
+function showExam(){
+  const qs=exam.map(([q,...a])=>({q,right:a[0],opts:[...a].sort(()=>Math.random()-.5)}));
+  app.innerHTML=`<h1>Practice exam</h1><p>20 questions. You need 14 correct (70%) to pass. This is practice only and gives no certificate.</p>`+
+  qs.map((x,n)=>`<fieldset><legend>${n+1}. ${x.q}</legend>${x.opts.map(o=>`<label><input type="radio" name="q${n}" value="${x.opts.indexOf(o)}"> ${o}</label>`).join("")}<p id="f${n}"></p></fieldset>`).join("")+
+  `<button id="finish">Check my score</button><p id="score" role="status"></p><p><a href="#">Back to lessons</a></p>`;
+  const btn=document.getElementById("finish"), msg=document.getElementById("score");
+  btn.onclick=()=>{
+    if(btn.dataset.done){showExam();scrollTo(0,0);return;}
+    const picks=qs.map((x,n)=>app.querySelector(`input[name=q${n}]:checked`));
+    const left=picks.filter(p=>!p).length;
+    if(left){msg.textContent=`Answer the remaining ${left} to see your score.`;return;}
+    let score=0;
+    qs.forEach((x,n)=>{
+      const ok=x.opts[picks[n].value]===x.right; if(ok)score++;
+      document.getElementById("f"+n).innerHTML=ok?"Correct":"Wrong. Answer: "+x.right;
+    });
+    app.querySelectorAll("input").forEach(i=>i.disabled=true);
+    msg.textContent=`You scored ${score} of 20. ${score>=14?"You passed.":"Review the lessons and try again."}`;
+    btn.textContent="Try again"; btn.dataset.done=1;
+  };
+}
 function show(){
   const i=Number(location.hash.slice(1))-1, l=lessons[i];
   scrollTo(0,0);
+  if(location.hash==="#exam"){showExam();return;}
   if(location.hash==="#certificate"){
     app.innerHTML=`<h1>Certificate preview</h1><div class="cert"><p>Letter of completion</p><h2>Student name</h2><p>has completed the C programming course and passed the final exam.</p><p>Luswa Clinton. Date and verification code go here.</p></div><p>The exam and certificate open once sign-in is added.</p><a href="#">Back to lessons</a>`;
     return;
@@ -122,7 +167,7 @@ function show(){
   if(!l){
     const d=done(), link=(x,n)=>`<button onclick="location.hash=${n+1}">${n+1}. ${x.t}${d.includes(n)?" ✓":""}</button>`;
     app.innerHTML=`<h1>Learn C from basic to advanced</h1><p>Free lessons with real code, quick questions and exercises.</p><a class="btn" href="#1">Start lesson 1</a><p>${d.length} of ${lessons.length} quizzes passed</p>`+
-    [["Basic",0,4],["Intermediate",4,7],["Advanced",7,11]].map(([name,s,e])=>`<h2>${name}</h2><div class="list">${lessons.slice(s,e).map((x,k)=>link(x,s+k)).join("")}</div>`).join("")+`<p><a href="#certificate">See the certificate preview</a></p>`;
+    [["Basic",0,4],["Intermediate",4,7],["Advanced",7,11]].map(([name,s,e])=>`<h2>${name}</h2><div class="list">${lessons.slice(s,e).map((x,k)=>link(x,s+k)).join("")}</div>`).join("")+`<p><a class="btn" href="#exam">Take the practice exam</a></p><p><a href="#certificate">See the certificate preview</a></p>`;
     return;
   }
   app.innerHTML=`<h1>${l.t}</h1><p>${l.d}</p><pre>${esc(l.c)}</pre>
