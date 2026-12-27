@@ -61,3 +61,47 @@ button,input{font:inherit}
 @media(max-width:850px){.desktop-nav{gap:15px}.desktop-nav a{font-size:13px}.topic-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){.site-header{height:66px;padding:0 16px}.desktop-nav{display:none}.menu-toggle{display:block}.search-toggle{display:none}.brand-name{font-size:14px}.brand-mark{width:38px;height:38px}.mobile-menu{top:66px}.hero{padding:58px 18px 64px}.hero h1{letter-spacing:-1.8px}.search-wrap{padding:5px}.search-wrap input{padding:10px;font-size:14px}.search-wrap button{padding:10px 14px;font-size:14px}.section{padding:43px 17px}.topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.topic-card{min-height:132px;padding:16px}.resource-grid{grid-template-columns:repeat(2,1fr);gap:11px}.resource-card{padding:16px}.callout{display:block;padding:25px}.callout .primary-btn{display:inline-block;margin-top:18px}.site-footer{padding:30px 18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+
+/* ===== Tutorial and lesson interface ===== */
+#app:not(:has(.hero)){max-width:980px;margin:0 auto;padding:34px clamp(16px,4vw,38px) 64px}
+#app:not(:has(.hero))>h1{font-size:clamp(30px,5vw,43px);line-height:1.15;letter-spacing:-1.5px;margin:16px 0 14px;color:#17212b}
+#app:not(:has(.hero))>h2{font-size:23px;letter-spacing:-.5px;margin:32px 0 12px;color:#17212b}
+#app:not(:has(.hero))>p{color:#52625b;font-size:16px;line-height:1.8}
+#app:not(:has(.hero))>p:first-child a{color:#078653;font-weight:650;text-decoration:none}
+#app:not(:has(.hero))>a:not(.btn){color:#078653;font-weight:650;text-decoration:none}
+#app pre{white-space:pre;overflow-x:auto;background:#17212b;color:#e8f4ef;border:1px solid #263b34;border-radius:14px;padding:22px 20px;margin:18px 0;font:14px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;box-shadow:0 10px 28px rgba(10,35,25,.09)}
+#app pre.out{background:#f2fbf7;color:#183b2c;border:1px solid #ccebd9;box-shadow:none}
+#app button{border:1px solid #d8e5de;border-radius:9px;background:#fff;color:#24342d;padding:11px 16px;margin:5px 6px 5px 0;cursor:pointer;font-weight:600;transition:background .18s,border-color .18s,transform .18s}
+#app button:hover{border-color:#04aa6d;background:#f2fbf7}
+#app button:focus-visible,#app a:focus-visible{outline:3px solid #9be8c2;outline-offset:2px}
+#app button#see,#app button#finish,#app .btn{display:inline-flex;align-items:center;justify-content:center;background:#04aa6d;color:white;border:0;border-radius:9px;padding:12px 20px;text-decoration:none;font-weight:700}
+#app button#see:hover,#app button#finish:hover,#app .btn:hover{background:#078653}
+#app .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0 26px}
+#app .list button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;min-height:56px;margin:0;padding:14px 16px;border-radius:11px;background:#fff;box-shadow:0 3px 12px rgba(16,45,33,.04)}
+#app .list button small{display:block;color:#718078;font-size:12px;font-weight:500;margin-left:12px}
+#app .list button.passed{border-color:#9bdcba;background:#f0fbf5}
+#app progress{width:100%;height:12px;accent-color:#04aa6d;border:0;border-radius:99px;overflow:hidden;margin:8px 0 18px}
+#app .opt{display:block;width:100%;max-width:540px;text-align:left;margin:9px 0;padding:13px 16px;border-radius:10px}
+#app #res,#app [id^="f"]{font-weight:650;color:#078653;min-height:24px}
+#app .nav{display:flex;justify-content:space-between;gap:12px;margin:36px 0 10px;padding-top:20px;border-top:1px solid #e2eae6}
+#app .nav a{display:inline-flex;align-items:center;justify-content:center;min-width:130px;padding:12px 17px;border-radius:9px;background:#04aa6d;color:#fff;text-decoration:none;font-weight:700}
+#app .nav a:hover{background:#078653}
+#app fieldset{border:1px solid #dfe9e3;border-radius:12px;padding:16px 18px;margin:14px 0;background:#fff}
+#app legend{font-weight:700;padding:0 7px}
+#app fieldset label{display:block;padding:8px 2px;color:#34433d}
+#app fieldset input{accent-color:#04aa6d;margin-right:8px}
+#app #score{padding:15px;background:#f0fbf5;border-radius:10px;color:#145b3c;font-weight:700}
+#app .cert{padding:35px 24px;border:7px double #04aa6d;text-align:center;background:#fbfffd;border-radius:8px}
+#app .cert h2{color:#078653}
+#app iframe{width:100%;min-height:150px;border:1px solid #dce8e1;border-radius:12px;background:white;margin:8px 0 18px}
+#app .list button:disabled{cursor:not-allowed;opacity:.65}
+@media(max-width:600px){
+  #app:not(:has(.hero)){padding:25px 16px 48px}
+  #app .list{grid-template-columns:1fr}
+  #app pre{padding:16px;font-size:13px;border-radius:11px}
+  #app .nav{gap:8px}
+  #app .nav a{min-width:0;flex:1;padding:11px 9px;font-size:14px}
+  #app fieldset{padding:13px}
+}
