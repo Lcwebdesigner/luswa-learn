@@ -3,24 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn programming for free with Learn with Luswa. Explore free C, HTML, CSS, JavaScript and Python tutorials, examples, quizzes and practice.">
+  <meta name="description" content="Free beginner tutorials in C, HTML, CSS, JavaScript and Python with examples and quizzes.">
   <meta name="theme-color" content="#04aa6d">
-  <title>Learn with Luswa | Learn to Code for Free</title>
+  <title>Learn to Code for Free | Learn with Luswa</title>
+  <link rel="canonical" href="https://learn.luswaclinton.online/">
+  <meta property="og:title" content="Learn to Code for Free | Learn with Luswa">
+  <meta property="og:description" content="Free beginner tutorials in C, HTML, CSS, JavaScript and Python with examples and quizzes.">
+  <meta property="og:url" content="https://learn.luswaclinton.online/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/style.css">
+<style>
+/* HTML tutorial layout */
+#app .hx-bar{display:flex;overflow-x:auto;background:#24332d;border-radius:8px;margin-bottom:20px}
+#app .hx-bar a{color:#fff;text-decoration:none;padding:12px 18px;white-space:nowrap;font-weight:600}
+#app .hx-bar a.on{background:#04aa6d}
+#app .hx-pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 26px}
+#app .hx-pager a,#app .hx-green,#app .hx-try,#app .hx-run,#app .hx-submit,#app .hx-quiz{display:inline-block;width:auto;border:1px solid #067a4e;border-radius:7px;padding:12px 22px;background:#067a4e;color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+#app .hx-pager a.hx-prev{background:#fff;color:#15211c;border-color:#15211c}
+#app .hx-card{border:1px solid #dce8e1;border-radius:14px;padding:22px;margin-bottom:28px}
+#app .hx-card h2{margin-top:0}
+#app .hx-example{background:#eceff0;border-radius:8px;padding:16px;margin:16px 0 26px}
+#app .hx-example h3{margin:0 0 10px}
+#app .hx-example pre{background:#fff;color:#26322d;border:0;border-left:5px solid #04aa6d;border-radius:0;box-shadow:none;margin:0 0 14px}
+#app .hx-example pre b{color:#a52a5a;font-weight:400}
+#app .hx-example pre u{color:#9a3412;text-decoration:none}
+#app .hx-example pre i{color:#4b6b4b}
+#app .hx-editor textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;font:13px/1.6 ui-monospace,Consolas,monospace;border:1px solid #b9c8c0;border-radius:8px}
+#app .hx-editor{margin-top:16px}
+#app .hx-list{display:grid;gap:12px;margin:16px 0 28px}
+#app .hx-list a{background:#e8eaed;border-radius:8px;padding:16px;text-align:center;text-decoration:none;color:#111}
+#app .hx-exercise{background:#2b3444;color:#fff;border-radius:14px;padding:22px 18px;margin:28px 0;text-align:center}
+#app .hx-exercise h2,#app .hx-exercise p{color:#fff;margin-top:0}
+#app .hx-exercise label{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#4a5366;border-radius:7px;padding:13px;margin:8px 0;cursor:pointer;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#app .hx-exercise .hx-submit{margin:12px 0}
+</style><style>
+#app .hx-example pre em{color:#1565c0;font-style:normal}
+#app .cx-strip{color:#fff;text-align:center;padding:20px;text-shadow:0 1px 2px #000}
+#app .cx-mix{text-align:center;margin:16px 0}#app .cx-mix input{display:block;width:100%;max-width:320px;margin:4px auto 14px}
+#app .cx-swatch{padding:28px;color:#fff;font-family:monospace;text-shadow:0 1px 3px #000}
+#app .cx-box{text-align:center;padding:18px;background:#fbe3c2;margin:16px 0}#app .cx-box div{padding:18px}
+#app .cx-chips button{margin:4px;padding:8px 14px;border:0;border-radius:6px;background:#56607a;color:#fff;cursor:pointer}
+#app .cx-tabs button{display:block;width:100%;margin:4px 0;padding:10px;border:1px solid #ccd;border-radius:5px;background:#f1f1f1;cursor:pointer}
+</style><style>#app .hx-example pre em{color:#1565c0;font-style:normal}#app .hx-example pre b{color:#a52a5a}</style>
 </head>
 <body>
   <a class="skip-link" href="#app">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="Learn with Luswa home">
+    <a class="brand" href="/" aria-label="Learn with Luswa home">
       <span class="brand-mark">L<span>W</span></span>
       <span class="brand-name">Learn with <strong>Luswa</strong></span>
     </a>
     <nav class="desktop-nav" aria-label="Main navigation">
       <a href="#tutorials">Tutorials</a><a href="#references">References</a>
-      <a href="#practice">Practice</a><a href="https://luswaclinton.online" target="_blank" rel="noopener">About</a>
+      <a href="#practice">Practice</a><a href="/blog/">Blog</a><a href="https://luswaclinton.online" target="_blank" rel="noopener">About</a>
     </nav>
     <div class="header-actions">
       <button type="button" class="icon-btn search-toggle" aria-label="Search lessons" aria-expanded="false" aria-controls="searchPanel">⌕</button>
@@ -31,7 +68,7 @@
 
   <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
     <a href="#tutorials">Tutorials</a><a href="#references">References</a>
-    <a href="#practice">Practice</a><a href="#dashboard">Learning dashboard</a>
+    <a href="#practice">Practice</a><a href="/blog/">Blog</a><a href="#dashboard">Learning dashboard</a>
     <a href="https://luswaclinton.online" target="_blank" rel="noopener">About Luswa</a>
   </nav>
 
@@ -43,21 +80,85 @@
   </div>
 
   <main id="app" class="app-shell" tabindex="-1">
-    <noscript><p>Learn with Luswa needs JavaScript to show its lessons. Please turn it on and reload.</p></noscript>
-  </main>
+      <section class="hero">
+        <div class="hero-inner">
+          <span class="eyebrow">A better way to learn technology</span>
+          <h1>Learn to code.<br><span class="accent">Build your future.</span></h1>
+          <p class="hero-subtitle">Practical, beginner-friendly programming lessons to help you learn one step at a time.</p>
+          <div class="fade-line" aria-live="polite">Learn C programming</div>
+          <form class="search-wrap" id="courseSearch" role="search">
+            <input id="courseQuery" type="search" placeholder="Search tutorials and courses..." aria-label="Search tutorials and courses">
+            <button type="submit">Search</button>
+          </form>
+          <div class="hero-note">Free tutorials · Simple examples · Learn at your own pace</div>
+        </div>
+      </section>
+
+      <section class="section" id="tutorials">
+        <div class="section-heading">
+          <h2>Choose what you want to learn</h2>
+          <p>Start with the basics and build your skills through practice.</p>
+        </div>
+        <div class="topic-grid" id="topicGrid">
+          
+            <a class="topic-card" href="#c" data-topic="c programming learn programming fundamentals and problem solving">
+              <span class="topic-icon">C</span><strong>C Programming</strong><small>Learn programming fundamentals and problem solving</small>
+            </a>
+            <a class="topic-card" href="#html" data-topic="html build the structure of web pages">
+              <span class="topic-icon">5</span><strong>HTML</strong><small>Build the structure of web pages</small>
+            </a>
+            <a class="topic-card" href="#css" rel="noopener" data-topic="css free lessons on mdn ↗">
+              <span class="topic-icon">3</span><strong>CSS</strong><small>Style your web pages</small>
+            </a>
+            <a class="topic-card" href="#js" rel="noopener" data-topic="javascript free lessons on mdn ↗">
+              <span class="topic-icon">JS</span><strong>JavaScript</strong><small>14 lessons</small>
+            </a>
+            <a class="topic-card" href="#py" rel="noopener" data-topic="python official python tutorial ↗">
+              <span class="topic-icon">Py</span><strong>Python</strong><small>14 lessons</small>
+            </a>
+            <a class="topic-card" href="https://www.elementsofai.com/" target="_blank" rel="noopener" data-topic="ai free elements of ai course ↗">
+              <span class="topic-icon">AI</span><strong>AI</strong><small>Free Elements of AI course ↗</small>
+            </a>
+        </div>
+        <p id="searchMessage" role="status" style="text-align:center;color:#62717e;margin-top:18px"></p>
+      </section>
+
+      <section class="section" id="references">
+        <div class="section-heading">
+          <h2>Learn, practise and improve</h2>
+          <p>Everything you need to keep moving forward.</p>
+        </div>
+        <div class="resource-grid">
+          <a class="resource-card" href="#c"><span>📘</span><h3>Tutorials</h3><p>Follow clear lessons from beginner to advanced.</p></a>
+          <a class="resource-card" href="#c"><span>⌘</span><h3>Code examples</h3><p>Understand concepts through practical examples.</p></a>
+          <a class="resource-card" href="#exam"><span>✓</span><h3>Quizzes</h3><p>Check what you have learned along the way.</p></a>
+          <a class="resource-card" href="#c"><span>⚡</span><h3>Practice</h3><p>Challenge yourself and strengthen your skills.</p></a>
+        </div>
+      </section>
+
+      <section class="section" id="practice">
+        <div class="callout">
+          <div><h2>Ready to write your first program?</h2><p>Start with C or HTML: guided lessons, quick quizzes and exercises.</p></div>
+          <a class="primary-btn" href="#c">Explore courses →</a>
+        </div>
+      </section>
+    </main>
   <footer class="site-footer">
     <div class="footer-brand">Learn with <strong>Luswa</strong></div>
     <p>Learn step by step. Practise every day. Build something real.</p>
-    <div class="footer-links"><a href="https://luswaclinton.online">About</a><a href="https://luswaclinton.online">Contact</a></div>
+    <div class="footer-links"><a href="https://luswaclinton.online">About</a><a href="https://luswaclinton.online">Contact</a><a href="/privacy/">Privacy</a></div>
     <small>© <span id="year"></span> Learn with Luswa. Keep learning.</small>
   </footer>
 
-  <script src="html-lessons.js"></script>
-  <script src="c-lessons.js"></script>
-  <script src="script.js"></script>
-  <script src="homepage-enhancement.js"></script>
-  <script src="html-ui.js"></script>
-  <script src="css-ui.js"></script>
-  <script src="js-py-ui.js"></script>
+  <script src="/html-lessons.js"></script>
+  <script src="/c-lessons.js"></script>
+  <script src="/script.js"></script>
+  <script src="/homepage-enhancement.js"></script>
+  <script src="/html-ui.js"></script>
+  <script src="/css-ui.js"></script>
+  <script src="/js-py-ui.js"></script>
+  <script src="/account-config.js"></script>
+  <script src="/account.js"></script>
+  <script src="/router.js"></script>
 </body>
 </html>
