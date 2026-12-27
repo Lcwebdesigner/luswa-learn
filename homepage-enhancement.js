@@ -7,24 +7,31 @@
   const topics = [
     ["C Programming","C","Learn programming fundamentals and problem solving","#c","available"],
     ["HTML","5","Build the structure of web pages","#html","available"],
-    ["CSS","3","Style pages with layouts and responsive design","#css","available"],
-    ["JavaScript","JS","Make websites interactive","#js","available"],
-    ["Python","Py","Learn a beginner-friendly programming language","#py","available"]
+    ["CSS","3","Style pages with layouts and responsive design","","coming"],
+    ["JavaScript","JS","Make websites interactive","","coming"],
+    ["Python","Py","Learn a beginner-friendly programming language","","coming"]
   ];
 
+  let rotation;
+
   function renderHome() {
+    clearInterval(rotation);
     app.innerHTML = `
       <section class="hero">
         <div class="hero-inner">
           <span class="eyebrow">A better way to learn technology</span>
           <h1>Learn to code.<br><span class="accent">Build your future.</span></h1>
           <p class="hero-subtitle">Practical, beginner-friendly programming lessons to help you learn one step at a time.</p>
-          <div class="fade-line" aria-live="polite">Learn C programming</div>
+          <div class="fade-line">Learn C programming</div>
           <form class="search-wrap" id="courseSearch" role="search">
             <input id="courseQuery" type="search" placeholder="Search tutorials and courses..." aria-label="Search tutorials and courses">
             <button type="submit">Search</button>
           </form>
           <div class="hero-note">Free tutorials · Simple examples · Learn at your own pace</div>
+          <div class="hero-results" id="homeResults" hidden>
+            <p id="homeStatus" role="status"></p>
+            <ul></ul>
+          </div>
         </div>
       </section>
 
@@ -48,17 +55,17 @@
           <p>Everything you need to keep moving forward.</p>
         </div>
         <div class="resource-grid">
-          <a class="resource-card" href="#c"><span>📘</span><h3>Tutorials</h3><p>Follow clear lessons from beginner to advanced.</p></a>
+          <a class="resource-card" href="#tutorials"><span>📘</span><h3>Tutorials</h3><p>Follow clear lessons from beginner to advanced.</p></a>
           <a class="resource-card" href="#c"><span>⌘</span><h3>Code examples</h3><p>Understand concepts through practical examples.</p></a>
-          <a class="resource-card" href="#c-exam"><span>✓</span><h3>Quizzes</h3><p>Check what you have learned along the way.</p></a>
-          <a class="resource-card" href="#c"><span>⚡</span><h3>Practice</h3><p>Challenge yourself and strengthen your skills.</p></a>
+          <a class="resource-card" href="#exam"><span>✓</span><h3>Quizzes</h3><p>Check what you have learned along the way.</p></a>
+          <a class="resource-card" href="#practice"><span>⚡</span><h3>Practice</h3><p>Challenge yourself and strengthen your skills.</p></a>
         </div>
       </section>
 
       <section class="section" id="practice">
         <div class="callout">
-          <div><h2>Ready to write your first program?</h2><p>Explore five structured courses with guided lessons, quizzes, final exams and completion letters.</p></div>
-          <a class="primary-btn" href="#c">Explore courses →</a>
+          <div><h2>Ready to write your first program?</h2><p>Start with C or HTML: short lessons with quick checks and exercises.</p></div>
+          <a class="primary-btn" href="#tutorials">Explore courses →</a>
         </div>
       </section>
     `;
@@ -66,9 +73,9 @@
     const phrases = ["Learn C programming","Build real projects","Create your first website","Practise every day"];
     const fade = app.querySelector(".fade-line");
     let phrase = 0;
-    if (fade) {
+    if (fade && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       fade.textContent = phrases[0];
-      setInterval(() => {
+      rotation = setInterval(() => {
         phrase = (phrase + 1) % phrases.length;
         fade.textContent = phrases[phrase];
       }, 3200);
@@ -77,17 +84,32 @@
     const form = app.querySelector("#courseSearch");
     const input = app.querySelector("#courseQuery");
     const message = app.querySelector("#searchMessage");
+    const panel = app.querySelector("#homeResults");
+    const status = app.querySelector("#homeStatus");
     const filter = () => {
-      const query = input.value.trim().toLowerCase();
-      let visible = 0;
+      const query = input.value.trim();
+      // findLessons() lives in script.js, so both search boxes give the same results.
+      const lessonsFound = findLessons(query);
+      let courses = 0;
       app.querySelectorAll(".topic-card").forEach(card => {
-        const match = !query || card.dataset.topic.includes(query);
+        const match = !query || matchesQuery(card.dataset.topic, query);
         card.hidden = !match;
-        if (match) visible++;
+        if (match) courses++;
       });
-      message.textContent = query && !visible ? "No matching course yet. Try C, HTML, CSS, JavaScript or Python." : "";
+      panel.hidden = !query;
+      panel.querySelector("ul").innerHTML = resultItems(lessonsFound);
+      status.textContent = lessonsFound.length
+        ? `${lessonsFound.length} lesson result${lessonsFound.length > 1 ? "s" : ""}`
+        : courses ? "No lessons match. See the courses below." : "No match. Try loop, pointer, image, C or HTML.";
+      message.textContent = query && !courses ? "No course name matches this search." : "";
     };
-    form.addEventListener("submit", e => { e.preventDefault(); filter(); app.querySelector("#tutorials").scrollIntoView({behavior:"smooth"}); });
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      filter();
+      const first = panel.querySelector("a");
+      if (first) first.focus();
+      else if (input.value.trim()) app.querySelector("#tutorials").scrollIntoView();
+    });
     input.addEventListener("input", filter);
 
     app.querySelectorAll("[data-coming]").forEach(card => card.addEventListener("click", e => {
@@ -96,26 +118,7 @@
     }));
   }
 
-  // The original lesson router calls showHome() when the URL has no hash.
-  // Replace that home renderer and initialise the redesigned home page.
+  // script.js calls showHome() for the home page. Replace that renderer with this one.
+  // The menu and footer year are handled in script.js only.
   window.showHome = renderHome;
-  if (!location.hash || location.hash === "#") renderHome();
-
-  const menuButton = document.querySelector(".menu-toggle");
-  const menu = document.getElementById("mobileMenu");
-  if (menuButton && menu) {
-    menuButton.addEventListener("click", () => {
-      const open = menu.hidden;
-      menu.hidden = !open;
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.textContent = open ? "✕" : "☰";
-    });
-    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      menu.hidden = true;
-      menuButton.setAttribute("aria-expanded", "false");
-      menuButton.textContent = "☰";
-    }));
-  }
-  const year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
 })();

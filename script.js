@@ -195,7 +195,8 @@ function showHtml(){
   <h2>Quick check</h2><p>${q}</p>${[...a].sort(()=>Math.random()-.5).map(o=>`<button class="opt">${o}</button>`).join("")}<p id="res" role="status"></p>
   <h2>Your turn</h2><p>${task}</p><a href="https://www.programiz.com/html/online-compiler/" target="_blank" rel="noopener">Open an online HTML editor</a>
   <div class="nav"><a href="#html${i?"-"+i:""}">Previous</a><a href="#html${i+1<htmlLessons.length?"-"+(i+2):""}">${i+1<htmlLessons.length?"Next lesson":"Back to HTML lessons"}</a></div>`;
-  app.querySelector("iframe").srcdoc=code;
+  // photo.jpg does not exist: show the alt text without a failed request
+  app.querySelector("iframe").srcdoc=code.replace('src="photo.jpg"','src="data:,"');
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const ok=b.textContent===a[0];
     if(ok){try{localStorage.setItem("done-html",JSON.stringify([...new Set([...d,i])]))}catch(e){} if(!d.includes(i))d.push(i);}
@@ -216,10 +217,23 @@ function showDashboard(){
 function showNotFound(){
   app.innerHTML=`<h1>Page not found</h1><p>There is no lesson at this address.</p><p><a class="btn" href="#">See all courses</a></p>`;
 }
-const pages={"#tutorials":showHome,"#references":showReferences,"#practice":showPractice,"#dashboard":showDashboard};
+const soon={"#css":"CSS","#js":"JavaScript","#javascript":"JavaScript","#py":"Python","#python":"Python"};
+function showSoon(name){
+  app.innerHTML=`<h1>${name}: coming soon</h1><p>This course is not written yet. You can start with C or HTML today.</p><p><a href="#c">C lessons</a></p><p><a href="#html">HTML lessons</a></p>`;
+}
+function showContact(){
+  app.innerHTML=`<h1>Contact</h1><p>Found a mistake in a lesson, or something that does not work? Report it on the project's GitHub page. You need a free GitHub account.</p><p><a class="btn" href="https://github.com/Lcwebdesigner/luswa-learn/issues" target="_blank" rel="noopener">Report a problem</a></p>`;
+}
+function showTutorials(){
+  showHome();
+  const section=document.getElementById("tutorials");
+  if(section)section.scrollIntoView();
+}
+const pages={"#contact":showContact,"#tutorials":showTutorials,"#references":showReferences,"#practice":showPractice,"#dashboard":showDashboard};
 function show(){
   const hash=location.hash;
   if(pages[hash]){scrollTo(0,0);pages[hash]();return;}
+  if(Object.hasOwn(soon,hash)){scrollTo(0,0);showSoon(soon[hash]);return;}
   if(hash&&!/^#(c|exam|certificate|[1-9]\d*|html(-[1-9]\d*)?)$/.test(hash)){showNotFound();return;}
   const n=Number(hash.replace(/^#(html-)?/,""));
   if(n>(hash.startsWith("#html")?htmlLessons:lessons).length){showNotFound();return;}
@@ -251,7 +265,7 @@ function show(){
 const homeTitle=document.title;
 function updatePage(){
   const h=app.querySelector("h1");
-  document.title=location.hash&&h?`${h.textContent} | Learn with Luswa`:homeTitle;
+  document.title=h&&!app.querySelector(".hero")?`${h.textContent} | Learn with Luswa`:homeTitle;
   app.querySelectorAll("pre").forEach(p=>p.tabIndex=0);
   document.querySelectorAll(".desktop-nav a,.mobile-menu a").forEach(a=>a.getAttribute("href")===location.hash?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
 }
@@ -264,6 +278,7 @@ function setMenu(open){
   menu.hidden=!open;
   menuBtn.setAttribute("aria-expanded",open);
   menuBtn.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+  menuBtn.textContent=open?"✕":"☰";
 }
 function setSearch(open){
   panel.hidden=!open;
@@ -277,12 +292,22 @@ const searchIndex=[
   {title:"C practice exam",course:"C",url:"#exam",text:"c practice exam test quiz"},
   {title:"Certificate preview",course:"C",url:"#certificate",text:"c certificate preview letter completion"}
 ];
+// Every word must start a word in the lesson (symbols such as <a or % match anywhere)
+function matchesQuery(text,query){
+  return plain(query).split(/\s+/).filter(Boolean).every(w=>/^[a-z0-9]/.test(w)
+    ?new RegExp("(^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(w.length===1?"($|[^a-z0-9])":"")).test(text)
+    :text.includes(w));
+}
+function findLessons(query){
+  if(!query.trim())return [];
+  const inTitle=x=>matchesQuery(x.title.toLowerCase(),query)?0:1;
+  return searchIndex.filter(x=>matchesQuery(`${x.course.toLowerCase()} ${x.text}`,query)).sort((a,b)=>inTitle(a)-inTitle(b));
+}
+const resultItems=found=>found.map(x=>`<li><a href="${x.url}">${x.title}<small>${x.course}</small></a></li>`).join("");
 function runSearch(){
-  const words=plain(input.value).split(/\s+/).filter(Boolean);
-  const score=x=>words.every(w=>x.title.toLowerCase().includes(w))?0:1;
-  const found=words.length?searchIndex.filter(x=>words.every(w=>`${x.course.toLowerCase()} ${x.text}`.includes(w))).sort((a,b)=>score(a)-score(b)):[];
-  results.innerHTML=found.map(x=>`<li><a href="${x.url}">${x.title}<small>${x.course}</small></a></li>`).join("");
-  status.textContent=!words.length?"Type a topic or a piece of code.":found.length?`${found.length} result${found.length>1?"s":""}`:"No lessons match. Try another word.";
+  const found=findLessons(input.value);
+  results.innerHTML=resultItems(found);
+  status.textContent=!input.value.trim()?"Type a topic or a piece of code.":found.length?`${found.length} result${found.length>1?"s":""}`:"No lessons match. Try another word.";
 }
 menuBtn.addEventListener("click",()=>{setSearch(false);setMenu(menu.hidden);});
 searchBtn.addEventListener("click",()=>setSearch(panel.hidden));
@@ -305,4 +330,5 @@ addEventListener("hashchange",()=>{
   const h=app.querySelector("h1");
   if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
 });
-show();updatePage();
+// Wait for homepage-enhancement.js so the home page renders once
+addEventListener("DOMContentLoaded",()=>{show();updatePage();});
