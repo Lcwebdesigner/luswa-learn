@@ -5,12 +5,14 @@
   if (!app) return;
 
   const topics = [
-    ["C Programming","C","Learn programming fundamentals and problem solving","#c","available"],
-    ["HTML","5","Build the structure of web pages","#html","available"],
-    ["CSS","3","Style pages with layouts and responsive design","","coming"],
-    ["JavaScript","JS","Make websites interactive","","coming"],
-    ["Python","Py","Learn a beginner-friendly programming language","","coming"]
+    ["C Programming","C","Learn programming fundamentals and problem solving","#c"],
+    ["HTML","5","Build the structure of web pages","#html"],
+    ["CSS","3","Free lessons on MDN ↗","https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics"],
+    ["JavaScript","JS","Free lessons on MDN ↗","https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"],
+    ["Python","Py","Official Python tutorial ↗","https://docs.python.org/3/tutorial/"],
+    ["AI","AI","Free Elements of AI course ↗","https://www.elementsofai.com/"]
   ];
+  let timer;
 
   function renderHome() {
     app.innerHTML = `
@@ -34,9 +36,9 @@
           <p>Start with the basics and build your skills through practice.</p>
         </div>
         <div class="topic-grid" id="topicGrid">
-          ${topics.map(([name,icon,desc,href,status]) => `
-            <a class="topic-card ${status === "coming" ? "coming" : ""}" ${href ? `href="${href}"` : `href="#tutorials" data-coming="${name}"`} data-topic="${name.toLowerCase()} ${desc.toLowerCase()}">
-              <span class="topic-icon">${icon}</span><strong>${name}</strong><small>${status === "coming" ? "Coming soon" : desc}</small>
+          ${topics.map(([name,icon,desc,href]) => `
+            <a class="topic-card" href="${href}" ${href[0] === "#" ? "" : 'target="_blank" rel="noopener"'} data-topic="${name.toLowerCase()} ${desc.toLowerCase()}">
+              <span class="topic-icon">${icon}</span><strong>${name}</strong><small>${desc}</small>
             </a>`).join("")}
         </div>
         <p id="searchMessage" role="status" style="text-align:center;color:#62717e;margin-top:18px"></p>
@@ -68,7 +70,8 @@
     let phrase = 0;
     if (fade) {
       fade.textContent = phrases[0];
-      setInterval(() => {
+      clearInterval(timer);
+      timer = setInterval(() => {
         phrase = (phrase + 1) % phrases.length;
         fade.textContent = phrases[phrase];
       }, 3200);
@@ -90,16 +93,12 @@
     form.addEventListener("submit", e => { e.preventDefault(); filter(); app.querySelector("#tutorials").scrollIntoView({behavior:"smooth"}); });
     input.addEventListener("input", filter);
 
-    app.querySelectorAll("[data-coming]").forEach(card => card.addEventListener("click", e => {
-      e.preventDefault();
-      message.textContent = `${card.dataset.coming} lessons are coming soon. We are building the course step by step.`;
-    }));
   }
 
   // The original lesson router calls showHome() when the URL has no hash.
   // Replace that home renderer and initialise the redesigned home page.
   window.showHome = renderHome;
-  if (!location.hash || location.hash === "#") renderHome();
+  if (["", "#", "#tutorials"].includes(location.hash)) renderHome();
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();

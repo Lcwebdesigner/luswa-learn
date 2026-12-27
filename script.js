@@ -1,114 +1,4 @@
-const lessons=[
-{t:"Your first program",d:"Every C program starts running at main(). printf() shows text on the screen, and \\n starts a new line.",
-c:`#include <stdio.h>
-
-int main(void) {
-    printf("Hello, world!\\n");
-    return 0;
-}`,o:"Hello, world!",q:"Which function prints text?",a:["printf()","main()","return"],r:0,x:"Change the message to your own name."},
-{t:"Variables",d:"A variable stores a value. int holds whole numbers. Use %d to print an int.",
-c:`#include <stdio.h>
-
-int main(void) {
-    int age = 20;
-    printf("I am %d years old\\n", age);
-    return 0;
-}`,o:"I am 20 years old",q:"Which type holds whole numbers?",a:["float","int","char"],r:1,x:"Add a variable called year and print it."},
-{t:"If and else",d:"An if statement runs code only when a condition is true. Otherwise the else part runs.",
-c:`#include <stdio.h>
-
-int main(void) {
-    int marks = 65;
-    if (marks >= 50) {
-        printf("Pass\\n");
-    } else {
-        printf("Try again\\n");
-    }
-    return 0;
-}`,o:"Pass",q:"If marks is 40, what is printed?",a:["Pass","Nothing","Try again"],r:2,x:"Print \"Excellent\" when marks are 80 or more."},
-{t:"Loops",d:"A for loop repeats code a set number of times.",
-c:`#include <stdio.h>
-
-int main(void) {
-    for (int i = 1; i <= 3; i++) {
-        printf("%d ", i);
-    }
-    return 0;
-}`,o:"1 2 3",q:"How many times does this loop run?",a:["2","3","4"],r:1,x:"Print the numbers 1 to 10."},
-{t:"Functions",d:"A function is a named block of code you can reuse.",
-c:`#include <stdio.h>
-
-int add(int a, int b) {
-    return a + b;
-}
-
-int main(void) {
-    printf("%d\\n", add(2, 3));
-    return 0;
-}`,o:"5",q:"What does return do?",a:["Sends a value back","Prints text","Repeats code"],r:0,x:"Write a function that multiplies two numbers."},
-{t:"Arrays",d:"An array stores many values of one type. Counting starts at 0.",
-c:`#include <stdio.h>
-
-int main(void) {
-    int n[3] = {10, 20, 30};
-    printf("%d\\n", n[1]);
-    return 0;
-}`,o:"20",q:"What is the index of the first item?",a:["1","0","-1"],r:1,x:"Add up all the items with a loop."},
-{t:"Strings",d:"A string is an array of characters ending with a null character. strlen() counts the characters.",
-c:`#include <stdio.h>
-#include <string.h>
-
-int main(void) {
-    char name[] = "Luswa";
-    printf("%zu\\n", strlen(name));
-    return 0;
-}`,o:"5",q:"Which header declares strlen()?",a:["stdio.h","string.h","math.h"],r:1,x:"Print your name and its length."},
-{t:"Pointers",d:"A pointer stores the address of a variable. Use &amp; to get an address and * to read the value there.",
-c:`#include <stdio.h>
-
-int main(void) {
-    int x = 7;
-    int *p = &x;
-    printf("%d\\n", *p);
-    return 0;
-}`,o:"7",q:"What does &amp;x give?",a:["The value of x","The address of x","The size of x"],r:1,x:"Change x through the pointer, then print x."},
-{t:"Structures",d:"A struct groups related values under one name.",
-c:`#include <stdio.h>
-
-struct Student {
-    int age;
-    int marks;
-};
-
-int main(void) {
-    struct Student s = {20, 75};
-    printf("%d\\n", s.marks);
-    return 0;
-}`,o:"75",q:"Which symbol reads a struct member here?",a:[".","#","%"],r:0,x:"Add a year member and print it."},
-{t:"Dynamic memory",d:"malloc() reserves memory while the program runs. Check that it worked, and call free() when done.",
-c:`#include <stdio.h>
-#include <stdlib.h>
-
-int main(void) {
-    int *p = malloc(sizeof *p);
-    if (p == NULL) return 1;
-    *p = 42;
-    printf("%d\\n", *p);
-    free(p);
-    return 0;
-}`,o:"42",q:"What releases memory from malloc()?",a:["delete()","free()","clear()"],r:1,x:"Reserve space for 5 integers."},
-{t:"Files",d:"fopen() opens a file. Always check the result and close the file.",
-c:`#include <stdio.h>
-
-int main(void) {
-    FILE *f = fopen("note.txt", "w");
-    if (f == NULL) return 1;
-    fprintf(f, "Hello");
-    fclose(f);
-    printf("Saved\\n");
-    return 0;
-}`,o:"Saved",q:"Which mode opens a file for writing?",a:["r","w","x only"],r:1,x:"Read the text back using mode r."}
-];
+// C lessons are in c-lessons.js
 const done=()=>{try{return JSON.parse(localStorage.getItem("done"))||[]}catch(e){return []}};
 const app=document.getElementById("app");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -165,9 +55,9 @@ try{
     localStorage.setItem("done-html2",JSON.stringify(old.map(n=>map[n]).filter(n=>n!==undefined)));
   }
 }catch(e){}
-const courses=[["C programming","#c","11 lessons and a practice exam"],["HTML","#html",`${htmlLessons.length} lessons with live results`],["CSS","","Style your web pages"],["JavaScript","","Make pages interactive"],["AI","","Understand and use AI tools"]];
+const courses=[["C programming","#c","11 lessons and a practice exam"],["HTML","#html",`${htmlLessons.length} lessons with live results`],["CSS","https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics","Free lessons on MDN ↗"],["JavaScript","https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting","Free lessons on MDN ↗"],["Python","https://docs.python.org/3/tutorial/","Official Python tutorial ↗"],["AI","https://www.elementsofai.com/","Free Elements of AI course ↗"]];
 function showHome(){
-  app.innerHTML=`<h1>Learn to code for free</h1><p>Choose a course.</p><div class="list">${courses.map(([n,u,t])=>u?`<button onclick="location.hash='${u}'">${n}<small>${t}</small></button>`:`<button disabled>${n}<small>Coming soon. ${t}.</small></button>`).join("")}</div>`;
+  app.innerHTML=`<h1>Learn to code for free</h1><p>Choose a course.</p><div class="list">${courses.map(([n,u,t])=>u?`<button onclick="${u[0]==="#"?`location.hash='${u}'`:`window.open('${u}','_blank','noopener')`}">${n}<small>${t}</small></button>`:`<button disabled>${n}<small>Coming soon. ${t}.</small></button>`).join("")}</div>`;
 }
 function showHtml(){
   const i=Number(location.hash.split("-")[1])-1, l=htmlLessons[i];
@@ -203,7 +93,7 @@ function showDashboard(){
 function showNotFound(){
   app.innerHTML=`<h1>Page not found</h1><p>There is no lesson at this address.</p><p><a class="btn" href="#">See all courses</a></p>`;
 }
-const pages={"#tutorials":showHome,"#references":showReferences,"#practice":showPractice,"#dashboard":showDashboard};
+const pages={"#tutorials":()=>showHome(),"#references":showReferences,"#practice":showPractice,"#dashboard":showDashboard};
 function show(){
   const hash=location.hash;
   if(pages[hash]){scrollTo(0,0);pages[hash]();return;}
@@ -226,6 +116,7 @@ function show(){
   }
   app.innerHTML=`<h1>${l.t}</h1><p>${l.d}</p><pre>${esc(l.c)}</pre>
   <button id="see">Show output</button><pre class="out" id="out" hidden>${l.o}</pre>
+  ${l.m.map(([h,text,code,out])=>`<h2>${h}</h2><p>${text}</p>${code?`<pre>${esc(code)}</pre><p><strong>Output</strong>${code.includes("scanf")||code.includes("stdin")?" (example, after typing a value)":""}</p><pre class="out">${esc(out)}</pre>`:""}`).join("")}
   <h2>Quick check</h2><p>${l.q}</p>${l.a.map((a,n)=>`<button class="opt" data-n="${n}">${a}</button>`).join("")}<p id="res" role="status"></p>
   <h2>Your turn</h2><p>${l.x}</p><a href="https://www.programiz.com/c-programming/online-compiler/" target="_blank" rel="noopener">Open an online C compiler</a>
   <div class="nav"><a href="#${i||"c"}">Previous</a><a href="#${i+1<lessons.length?i+2:"c"}">${i+1<lessons.length?"Next lesson":"Back to all lessons"}</a></div>`;
@@ -260,7 +151,7 @@ function setSearch(open){
 }
 const plain=s=>s.replace(/&amp;/g,"&").toLowerCase();
 const searchIndex=[
-  ...lessons.map((l,i)=>({title:l.t,course:"C",url:`#${i+1}`,text:plain([l.t,l.d,l.c,l.q,l.x].join(" "))})),
+  ...lessons.map((l,i)=>({title:l.t,course:"C",url:`#${i+1}`,text:plain([l.t,l.d,l.c,l.q,l.x,...l.m.flat()].join(" "))})),
   ...htmlLessons.map((l,i)=>({title:l.t,course:"HTML",url:`#html-${i+1}`,text:plain([l.t,...l.s.flat(),l.q,l.x].join(" ").replace(/&lt;/g,"<").replace(/&gt;/g,">"))})),
   {title:"C practice exam",course:"C",url:"#exam",text:"c practice exam test quiz"},
   {title:"Certificate preview",course:"C",url:"#certificate",text:"c certificate preview letter completion"}
