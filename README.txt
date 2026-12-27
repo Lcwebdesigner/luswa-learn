@@ -1,4 +1,4 @@
-LEARN WITH LUSWA — HOMEPAGE REDESIGN
+LEARN WITH LUSWA — HOMEPAGE 
 
 Files:
 - index.html: refreshed page shell, metadata, navigation and footer.
