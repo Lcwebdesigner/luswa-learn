@@ -1,5 +1,31 @@
 // Tutorial-style layout for the HTML course. Replaces showHtml() from script.js.
 (() => {
+  // Styles live here so this file works with any version of style.css
+  document.head.insertAdjacentHTML("beforeend", `<style>
+/* HTML tutorial layout */
+#app .hx-bar{display:flex;overflow-x:auto;background:#24332d;border-radius:8px;margin-bottom:20px}
+#app .hx-bar a{color:#fff;text-decoration:none;padding:12px 18px;white-space:nowrap;font-weight:600}
+#app .hx-bar a.on{background:#04aa6d}
+#app .hx-pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 26px}
+#app .hx-pager a,#app .hx-green,#app .hx-try,#app .hx-run,#app .hx-submit,#app .hx-quiz{display:inline-block;width:auto;border:1px solid #067a4e;border-radius:7px;padding:12px 22px;background:#067a4e;color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+#app .hx-pager a.hx-prev{background:#fff;color:#15211c;border-color:#15211c}
+#app .hx-card{border:1px solid #dce8e1;border-radius:14px;padding:22px;margin-bottom:28px}
+#app .hx-card h2{margin-top:0}
+#app .hx-example{background:#eceff0;border-radius:8px;padding:16px;margin:16px 0 26px}
+#app .hx-example h3{margin:0 0 10px}
+#app .hx-example pre{background:#fff;color:#26322d;border:0;border-left:5px solid #04aa6d;border-radius:0;box-shadow:none;margin:0 0 14px}
+#app .hx-example pre b{color:#a52a5a;font-weight:400}
+#app .hx-example pre u{color:#9a3412;text-decoration:none}
+#app .hx-example pre i{color:#4b6b4b}
+#app .hx-editor textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;font:13px/1.6 ui-monospace,Consolas,monospace;border:1px solid #b9c8c0;border-radius:8px}
+#app .hx-editor{margin-top:16px}
+#app .hx-list{display:grid;gap:12px;margin:16px 0 28px}
+#app .hx-list a{background:#e8eaed;border-radius:8px;padding:16px;text-align:center;text-decoration:none;color:#111}
+#app .hx-exercise{background:#2b3444;color:#fff;border-radius:14px;padding:22px 18px;margin:28px 0;text-align:center}
+#app .hx-exercise h2,#app .hx-exercise p{color:#fff;margin-top:0}
+#app .hx-exercise label{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#4a5366;border-radius:7px;padding:13px;margin:8px 0;cursor:pointer;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#app .hx-exercise .hx-submit{margin:12px 0}
+</style>`);
   const read = () => { try { return JSON.parse(localStorage.getItem("done-html2")) || []; } catch (e) { return []; } };
   const save = i => { try { localStorage.setItem("done-html2", JSON.stringify([...new Set([...read(), i])])); } catch (e) {} };
   const shuffle = a => [...a].sort(() => Math.random() - .5);
