@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#app">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="#" aria-label="Learn with Luswa home">
       <span class="brand-mark">L<span>W</span></span>
@@ -22,19 +23,28 @@
       <a href="#practice">Practice</a><a href="https://luswaclinton.online" target="_blank" rel="noopener">About</a>
     </nav>
     <div class="header-actions">
-      <button class="icon-btn search-toggle" aria-label="Focus course search">⌕</button>
+      <button type="button" class="icon-btn search-toggle" aria-label="Search lessons" aria-expanded="false" aria-controls="searchPanel">⌕</button>
       <a class="account-btn" href="#dashboard" aria-label="Student dashboard">♙</a>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">☰</button>
     </div>
   </header>
 
-  <div class="mobile-menu" id="mobileMenu" hidden>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
     <a href="#tutorials">Tutorials</a><a href="#references">References</a>
     <a href="#practice">Practice</a><a href="#dashboard">Learning dashboard</a>
     <a href="https://luswaclinton.online" target="_blank" rel="noopener">About Luswa</a>
+  </nav>
+
+  <div class="search-panel" id="searchPanel" role="search" hidden>
+    <label for="searchInput">Search lessons</label>
+    <input id="searchInput" type="search" placeholder="Try: loop, pointer, image" autocomplete="off">
+    <p id="searchStatus" role="status"></p>
+    <ul id="searchResults"></ul>
   </div>
 
-  <main id="app" class="app-shell"></main>
+  <main id="app" class="app-shell" tabindex="-1">
+    <noscript><p>Learn with Luswa needs JavaScript to show its lessons. Please turn it on and reload.</p></noscript>
+  </main>
   <footer class="site-footer">
     <div class="footer-brand">Learn with <strong>Luswa</strong></div>
     <p>Learn step by step. Practise every day. Build something real.</p>

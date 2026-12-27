@@ -43,7 +43,7 @@ int add(int a, int b) {
 }
 
 int main(void) {
-    printf("%d\n", add(2, 3));
+    printf("%d\\n", add(2, 3));
     return 0;
 }`,o:"5",q:"What does return do?",a:["Sends a value back","Prints text","Repeats code"],r:0,x:"Write a function that multiplies two numbers."},
 {t:"Arrays",d:"An array stores many values of one type. Counting starts at 0.",
@@ -51,7 +51,7 @@ c:`#include <stdio.h>
 
 int main(void) {
     int n[3] = {10, 20, 30};
-    printf("%d\n", n[1]);
+    printf("%d\\n", n[1]);
     return 0;
 }`,o:"20",q:"What is the index of the first item?",a:["1","0","-1"],r:1,x:"Add up all the items with a loop."},
 {t:"Strings",d:"A string is an array of characters ending with a null character. strlen() counts the characters.",
@@ -60,7 +60,7 @@ c:`#include <stdio.h>
 
 int main(void) {
     char name[] = "Luswa";
-    printf("%zu\n", strlen(name));
+    printf("%zu\\n", strlen(name));
     return 0;
 }`,o:"5",q:"Which header declares strlen()?",a:["stdio.h","string.h","math.h"],r:1,x:"Print your name and its length."},
 {t:"Pointers",d:"A pointer stores the address of a variable. Use &amp; to get an address and * to read the value there.",
@@ -69,7 +69,7 @@ c:`#include <stdio.h>
 int main(void) {
     int x = 7;
     int *p = &x;
-    printf("%d\n", *p);
+    printf("%d\\n", *p);
     return 0;
 }`,o:"7",q:"What does &amp;x give?",a:["The value of x","The address of x","The size of x"],r:1,x:"Change x through the pointer, then print x."},
 {t:"Structures",d:"A struct groups related values under one name.",
@@ -82,7 +82,7 @@ struct Student {
 
 int main(void) {
     struct Student s = {20, 75};
-    printf("%d\n", s.marks);
+    printf("%d\\n", s.marks);
     return 0;
 }`,o:"75",q:"Which symbol reads a struct member here?",a:[".","#","%"],r:0,x:"Add a year member and print it."},
 {t:"Dynamic memory",d:"malloc() reserves memory while the program runs. Check that it worked, and call free() when done.",
@@ -93,7 +93,7 @@ int main(void) {
     int *p = malloc(sizeof *p);
     if (p == NULL) return 1;
     *p = 42;
-    printf("%d\n", *p);
+    printf("%d\\n", *p);
     free(p);
     return 0;
 }`,o:"42",q:"What releases memory from malloc()?",a:["delete()","free()","clear()"],r:1,x:"Reserve space for 5 integers."},
@@ -105,7 +105,7 @@ int main(void) {
     if (f == NULL) return 1;
     fprintf(f, "Hello");
     fclose(f);
-    printf("Saved\n");
+    printf("Saved\\n");
     return 0;
 }`,o:"Saved",q:"Which mode opens a file for writing?",a:["r","w","x only"],r:1,x:"Read the text back using mode r."}
 ];
@@ -202,8 +202,27 @@ function showHtml(){
     document.getElementById("res").textContent=ok?"Correct. Well done.":"Not yet. Try another answer.";
   });
 }
+const readList=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:[]}catch(e){return []}};
+function showReferences(){
+  app.innerHTML=`<h1>References</h1><p>Reference pages are not written yet. For now, search the lessons or open a course.</p><p><a href="#c">C lessons</a></p><p><a href="#html">HTML lessons</a></p>`;
+}
+function showPractice(){
+  app.innerHTML=`<h1>Practice</h1><p>Each lesson ends with a quick check and an exercise.</p><div class="list"><button onclick="location.hash='exam'">C practice exam<small>20 questions</small></button><button onclick="location.hash='c'">C lessons<small>${lessons.length} lessons</small></button><button onclick="location.hash='html'">HTML lessons<small>${htmlLessons.length} lessons</small></button></div>`;
+}
+function showDashboard(){
+  const card=(name,n,total,url)=>`<div class="dashboard-card"><h2>${name}</h2><p>${n} of ${total} quizzes passed</p><progress value="${n}" max="${total}" aria-label="${name} progress"></progress><p><a href="${url}">Open ${name}</a></p></div>`;
+  app.innerHTML=`<h1>Learning dashboard</h1><p>Your progress is saved in this browser only.</p><div class="dashboard-grid">${card("C programming",readList("done").length,lessons.length,"#c")}${card("HTML",readList("done-html").length,htmlLessons.length,"#html")}</div>`;
+}
+function showNotFound(){
+  app.innerHTML=`<h1>Page not found</h1><p>There is no lesson at this address.</p><p><a class="btn" href="#">See all courses</a></p>`;
+}
+const pages={"#tutorials":showHome,"#references":showReferences,"#practice":showPractice,"#dashboard":showDashboard};
 function show(){
   const hash=location.hash;
+  if(pages[hash]){scrollTo(0,0);pages[hash]();return;}
+  if(hash&&!/^#(c|exam|certificate|[1-9]\d*|html(-[1-9]\d*)?)$/.test(hash)){showNotFound();return;}
+  const n=Number(hash.replace(/^#(html-)?/,""));
+  if(n>(hash.startsWith("#html")?htmlLessons:lessons).length){showNotFound();return;}
   if(!hash||hash.startsWith("#html")){scrollTo(0,0);hash?showHtml():showHome();return;}
   const i=Number(location.hash.slice(1))-1, l=lessons[i];
   scrollTo(0,0);
@@ -229,5 +248,61 @@ function show(){
     document.getElementById("res").textContent=Number(b.dataset.n)===l.r?"Correct. Well done.":"Not yet. Read the code again and try another answer.";
   });
 }
-addEventListener("hashchange",show);
-show();
+const homeTitle=document.title;
+function updatePage(){
+  const h=app.querySelector("h1");
+  document.title=location.hash&&h?`${h.textContent} | Learn with Luswa`:homeTitle;
+  app.querySelectorAll("pre").forEach(p=>p.tabIndex=0);
+  document.querySelectorAll(".desktop-nav a,.mobile-menu a").forEach(a=>a.getAttribute("href")===location.hash?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+}
+
+// Header: mobile menu and lesson search
+const menuBtn=document.querySelector(".menu-toggle"), menu=document.getElementById("mobileMenu");
+const searchBtn=document.querySelector(".search-toggle"), panel=document.getElementById("searchPanel");
+const input=document.getElementById("searchInput"), results=document.getElementById("searchResults"), status=document.getElementById("searchStatus");
+function setMenu(open){
+  menu.hidden=!open;
+  menuBtn.setAttribute("aria-expanded",open);
+  menuBtn.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+}
+function setSearch(open){
+  panel.hidden=!open;
+  searchBtn.setAttribute("aria-expanded",open);
+  if(open){setMenu(false);input.value="";runSearch();input.focus();}
+}
+const plain=s=>s.replace(/&amp;/g,"&").toLowerCase();
+const searchIndex=[
+  ...lessons.map((l,i)=>({title:l.t,course:"C",url:`#${i+1}`,text:plain([l.t,l.d,l.c,l.q,l.x].join(" "))})),
+  ...htmlLessons.map((l,i)=>({title:l[0],course:"HTML",url:`#html-${i+1}`,text:plain([l[0],l[1],l[2],l[3],l[5]].join(" "))})),
+  {title:"C practice exam",course:"C",url:"#exam",text:"c practice exam test quiz"},
+  {title:"Certificate preview",course:"C",url:"#certificate",text:"c certificate preview letter completion"}
+];
+function runSearch(){
+  const words=plain(input.value).split(/\s+/).filter(Boolean);
+  const score=x=>words.every(w=>x.title.toLowerCase().includes(w))?0:1;
+  const found=words.length?searchIndex.filter(x=>words.every(w=>`${x.course.toLowerCase()} ${x.text}`.includes(w))).sort((a,b)=>score(a)-score(b)):[];
+  results.innerHTML=found.map(x=>`<li><a href="${x.url}">${x.title}<small>${x.course}</small></a></li>`).join("");
+  status.textContent=!words.length?"Type a topic or a piece of code.":found.length?`${found.length} result${found.length>1?"s":""}`:"No lessons match. Try another word.";
+}
+menuBtn.addEventListener("click",()=>{setSearch(false);setMenu(menu.hidden);});
+searchBtn.addEventListener("click",()=>setSearch(panel.hidden));
+input.addEventListener("input",runSearch);
+input.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=results.querySelector("a");if(a)a.click();}});
+// Close on link click, Escape, outside click or a wider screen
+[menu,panel].forEach(el=>el.addEventListener("click",e=>{if(e.target.closest("a")){setMenu(false);setSearch(false);}}));
+addEventListener("keydown",e=>{
+  if(e.key!=="Escape")return;
+  if(!panel.hidden){setSearch(false);searchBtn.focus();}
+  if(!menu.hidden){setMenu(false);menuBtn.focus();}
+});
+document.addEventListener("click",e=>{if(!e.target.closest(".site-header,.mobile-menu,.search-panel")){setMenu(false);setSearch(false);}});
+matchMedia("(min-width:651px)").addEventListener("change",e=>{if(e.matches)setMenu(false);});
+document.querySelector(".skip-link").addEventListener("click",e=>{e.preventDefault();app.focus();});
+document.getElementById("year").textContent=new Date().getFullYear();
+
+addEventListener("hashchange",()=>{
+  setMenu(false);setSearch(false);show();updatePage();
+  const h=app.querySelector("h1");
+  if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
+});
+show();updatePage();
