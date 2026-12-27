@@ -5,16 +5,11 @@
   if (!app) return;
 
   const topics = [
-    ["HTML","H","Learn the structure of web pages","#html","available"],
-    ["CSS","C","Style beautiful websites","","coming"],
-    ["JavaScript","JS","Make websites interactive","","coming"],
-    ["C Programming","C","Start programming from the basics","#c","available"],
-    ["C++","C+","Explore object-oriented programming","","coming"],
-    ["Python","Py","Learn a beginner-friendly language","","coming"],
-    ["Java","J","Build applications with Java","","coming"],
-    ["PHP","PHP","Learn server-side web development","","coming"],
-    ["SQL","SQL","Work with databases","","coming"],
-    ["AI","AI","Explore artificial intelligence","","coming"]
+    ["C Programming","C","Learn programming fundamentals and problem solving","#c","available"],
+    ["HTML","5","Build the structure of web pages","#html","available"],
+    ["CSS","3","Style pages with layouts and responsive design","#css","available"],
+    ["JavaScript","JS","Make websites interactive","#js","available"],
+    ["Python","Py","Learn a beginner-friendly programming language","#py","available"]
   ];
 
   function renderHome() {
@@ -55,15 +50,15 @@
         <div class="resource-grid">
           <a class="resource-card" href="#c"><span>📘</span><h3>Tutorials</h3><p>Follow clear lessons from beginner to advanced.</p></a>
           <a class="resource-card" href="#c"><span>⌘</span><h3>Code examples</h3><p>Understand concepts through practical examples.</p></a>
-          <a class="resource-card" href="#exam"><span>✓</span><h3>Quizzes</h3><p>Check what you have learned along the way.</p></a>
-          <a class="resource-card" href="#practice"><span>⚡</span><h3>Practice</h3><p>Challenge yourself and strengthen your skills.</p></a>
+          <a class="resource-card" href="#c-exam"><span>✓</span><h3>Quizzes</h3><p>Check what you have learned along the way.</p></a>
+          <a class="resource-card" href="#c"><span>⚡</span><h3>Practice</h3><p>Challenge yourself and strengthen your skills.</p></a>
         </div>
       </section>
 
       <section class="section" id="practice">
         <div class="callout">
-          <div><h2>Ready to write your first program?</h2><p>Start learning C programming with guided lessons and practice questions.</p></div>
-          <a class="primary-btn" href="#c">Start learning C →</a>
+          <div><h2>Ready to write your first program?</h2><p>Explore five structured courses with guided lessons, quizzes, final exams and completion letters.</p></div>
+          <a class="primary-btn" href="#c">Explore courses →</a>
         </div>
       </section>
     `;
@@ -90,7 +85,7 @@
         card.hidden = !match;
         if (match) visible++;
       });
-      message.textContent = query && !visible ? "No matching course yet. Try C, HTML, CSS or JavaScript." : "";
+      message.textContent = query && !visible ? "No matching course yet. Try C, HTML, CSS, JavaScript or Python." : "";
     };
     form.addEventListener("submit", e => { e.preventDefault(); filter(); app.querySelector("#tutorials").scrollIntoView({behavior:"smooth"}); });
     input.addEventListener("input", filter);
