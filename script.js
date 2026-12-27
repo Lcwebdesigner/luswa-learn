@@ -179,15 +179,15 @@ const htmlLessons=[
   <button>Send</button>
 </form>`,"Which tag names an input?",["label","title","name"],"Add an input with type email."]
 ];
-const courses=[["C programming","#c"],["HTML","#html"],["CSS"],["JavaScript"],["AI"]];
+const courses=[["C programming","#c","11 lessons and a practice exam"],["HTML","#html","6 lessons with live results"],["CSS","","Style your web pages"],["JavaScript","","Make pages interactive"],["AI","","Understand and use AI tools"]];
 function showHome(){
-  app.innerHTML=`<h1>Learn to code for free</h1><p>Choose a course.</p><div class="list">${courses.map(([n,u])=>u?`<button onclick="location.hash='${u}'">${n}</button>`:`<button disabled>${n} (coming soon)</button>`).join("")}</div>`;
+  app.innerHTML=`<h1>Learn to code for free</h1><p>Choose a course.</p><div class="list">${courses.map(([n,u,t])=>u?`<button onclick="location.hash='${u}'">${n}<small>${t}</small></button>`:`<button disabled>${n}<small>Coming soon. ${t}.</small></button>`).join("")}</div>`;
 }
 function showHtml(){
   const i=Number(location.hash.split("-")[1])-1, l=htmlLessons[i];
   let d=[]; try{d=JSON.parse(localStorage.getItem("done-html"))||[]}catch(e){}
   if(!l){
-    app.innerHTML=`<h1>HTML course</h1><p>${d.length} of ${htmlLessons.length} quizzes passed</p><div class="list">${htmlLessons.map((x,n)=>`<button onclick="location.hash='html-${n+1}'">${n+1}. ${x[0]}${d.includes(n)?" ✓":""}</button>`).join("")}</div><a href="#">All courses</a>`;
+    app.innerHTML=`<h1>HTML course</h1><p>${d.length} of ${htmlLessons.length} quizzes passed</p><progress value="${d.length}" max="${htmlLessons.length}" aria-label="Course progress"></progress><div class="list">${htmlLessons.map((x,n)=>`<button class="${d.includes(n)?"passed":""}" onclick="location.hash='html-${n+1}'">${n+1}. ${x[0]}${d.includes(n)?" ✓":""}</button>`).join("")}</div><a href="#">All courses</a>`;
     return;
   }
   const [t,text,code,q,a,task]=l;
@@ -213,8 +213,8 @@ function show(){
     return;
   }
   if(!l){
-    const d=done(), link=(x,n)=>`<button onclick="location.hash=${n+1}">${n+1}. ${x.t}${d.includes(n)?" ✓":""}</button>`;
-    app.innerHTML=`<p><a href="#">All courses</a></p><h1>Learn C from basic to advanced</h1><p>Free lessons with real code, quick questions and exercises.</p><a class="btn" href="#1">Start lesson 1</a><p>${d.length} of ${lessons.length} quizzes passed</p>`+
+    const d=done(), link=(x,n)=>`<button class="${d.includes(n)?"passed":""}" onclick="location.hash=${n+1}">${n+1}. ${x.t}${d.includes(n)?" ✓":""}</button>`;
+    app.innerHTML=`<p><a href="#">All courses</a></p><h1>Learn C from basic to advanced</h1><p>Free lessons with real code, quick questions and exercises.</p><a class="btn" href="#1">Start lesson 1</a><p>${d.length} of ${lessons.length} quizzes passed</p><progress value="${d.length}" max="${lessons.length}" aria-label="Course progress"></progress>`+
     [["Basic",0,4],["Intermediate",4,7],["Advanced",7,11]].map(([name,s,e])=>`<h2>${name}</h2><div class="list">${lessons.slice(s,e).map((x,k)=>link(x,s+k)).join("")}</div>`).join("")+`<p><a class="btn" href="#exam">Take the practice exam</a></p><p><a href="#certificate">See the certificate preview</a></p>`;
     return;
   }
