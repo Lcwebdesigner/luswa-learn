@@ -1,14 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn with Luswa</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn programming for free with Learn with Luswa. Explore beginner-friendly C programming and HTML tutorials, examples and practice.">
+  <meta name="theme-color" content="#04aa6d">
+  <title>Learn with Luswa | Learn to Code for Free</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a href="#">Learn with Luswa</a><a href="https://luswaclinton.online">About me</a></header>
-<main id="app"></main>
-<script src="script.js"></script>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Learn with Luswa home">
+      <span class="brand-mark">L<span>W</span></span>
+      <span class="brand-name">Learn with <strong>Luswa</strong></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#tutorials">Tutorials</a><a href="#references">References</a>
+      <a href="#practice">Practice</a><a href="https://luswaclinton.online" target="_blank" rel="noopener">About</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn search-toggle" aria-label="Focus course search">⌕</button>
+      <a class="account-btn" href="#dashboard" aria-label="Student dashboard">♙</a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#tutorials">Tutorials</a><a href="#references">References</a>
+    <a href="#practice">Practice</a><a href="#dashboard">Learning dashboard</a>
+    <a href="https://luswaclinton.online" target="_blank" rel="noopener">About Luswa</a>
+  </div>
+
+  <main id="app" class="app-shell"></main>
+  <footer class="site-footer">
+    <div class="footer-brand">Learn with <strong>Luswa</strong></div>
+    <p>Learn step by step. Practise every day. Build something real.</p>
+    <div class="footer-links"><a href="https://luswaclinton.online">About</a><a href="https://luswaclinton.online">Contact</a></div>
+    <small>© <span id="year"></span> Learn with Luswa. Keep learning.</small>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="homepage-enhancement.js"></script>
 </body>
 </html>
