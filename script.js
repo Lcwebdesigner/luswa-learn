@@ -156,50 +156,36 @@ function showExam(){
     btn.textContent="Try again"; btn.dataset.done=1;
   };
 }
-// HTML course: title, explanation, code, question, [correct, wrong, wrong], exercise
-const htmlLessons=[
-["Your first page","HTML describes what is on a page using tags. Most tags open and close.",`<!DOCTYPE html>
-<html>
-<body>
-  <p>Hello, web!</p>
-</body>
-</html>`,"What does HTML stand for?",["HyperText Markup Language","High Tech Modern Language","Home Tool Markup Language"],"Change the text to your name."],
-["Headings and paragraphs","h1 is the main heading, h2 is a smaller one and p is a paragraph.",`<h1>My school</h1>
-<h2>About</h2>
-<p>We learn to code.</p>`,"Which tag is the main heading?",["h1","h6","p"],"Add another h2 and a paragraph."],
-["Links","The a tag makes a link. The href attribute says where it goes.",`<a href="https://luswaclinton.online">Visit Luswa</a>`,"Which attribute holds the address?",["href","src","alt"],"Link to your favourite website."],
-["Images","The img tag shows a picture. src is the file and alt describes it.",`<img src="photo.jpg" alt="A student coding">`,"What is alt for?",["Describing the image","Resizing the image","Linking the image"],"Add your own photo. Here only the alt text shows, because photo.jpg is missing."],
-["Lists","ul makes a bulleted list, ol a numbered one, and li is each item.",`<ol>
-  <li>HTML</li>
-  <li>CSS</li>
-  <li>JavaScript</li>
-</ol>`,"Which tag makes a numbered list?",["ol","ul","li"],"Change it to a bulleted list."],
-["Forms","A form collects information. A label names each input.",`<form>
-  <label>Name <input type="text"></label>
-  <button>Send</button>
-</form>`,"Which tag names an input?",["label","title","name"],"Add an input with type email."]
-];
-const courses=[["C programming","#c","11 lessons and a practice exam"],["HTML","#html","6 lessons with live results"],["CSS","","Style your web pages"],["JavaScript","","Make pages interactive"],["AI","","Understand and use AI tools"]];
+// HTML lessons are in html-lessons.js
+// Move progress saved under the old 6-lesson numbering to the new lesson numbers
+try{
+  const old=JSON.parse(localStorage.getItem("done-html"));
+  if(Array.isArray(old)&&!localStorage.getItem("done-html2")){
+    const map=[0,4,8,9,10,12];
+    localStorage.setItem("done-html2",JSON.stringify(old.map(n=>map[n]).filter(n=>n!==undefined)));
+  }
+}catch(e){}
+const courses=[["C programming","#c","11 lessons and a practice exam"],["HTML","#html",`${htmlLessons.length} lessons with live results`],["CSS","","Style your web pages"],["JavaScript","","Make pages interactive"],["AI","","Understand and use AI tools"]];
 function showHome(){
   app.innerHTML=`<h1>Learn to code for free</h1><p>Choose a course.</p><div class="list">${courses.map(([n,u,t])=>u?`<button onclick="location.hash='${u}'">${n}<small>${t}</small></button>`:`<button disabled>${n}<small>Coming soon. ${t}.</small></button>`).join("")}</div>`;
 }
 function showHtml(){
   const i=Number(location.hash.split("-")[1])-1, l=htmlLessons[i];
-  let d=[]; try{d=JSON.parse(localStorage.getItem("done-html"))||[]}catch(e){}
+  let d=[]; try{d=JSON.parse(localStorage.getItem("done-html2"))||[]}catch(e){}
   if(!l){
-    app.innerHTML=`<h1>HTML course</h1><p>${d.length} of ${htmlLessons.length} quizzes passed</p><progress value="${d.length}" max="${htmlLessons.length}" aria-label="Course progress"></progress><div class="list">${htmlLessons.map((x,n)=>`<button class="${d.includes(n)?"passed":""}" onclick="location.hash='html-${n+1}'">${n+1}. ${x[0]}${d.includes(n)?" ✓":""}</button>`).join("")}</div><a href="#">All courses</a>`;
+    app.innerHTML=`<h1>HTML course</h1><p>${d.length} of ${htmlLessons.length} quizzes passed</p><progress value="${d.length}" max="${htmlLessons.length}" aria-label="Course progress"></progress><div class="list">${htmlLessons.map((x,n)=>`<button class="${d.includes(n)?"passed":""}" onclick="location.hash='html-${n+1}'">${n+1}. ${x.t}${d.includes(n)?" ✓":""}</button>`).join("")}</div><a href="#">All courses</a>`;
     return;
   }
-  const [t,text,code,q,a,task]=l;
-  app.innerHTML=`<h1>${t}</h1><p>${text}</p><pre>${esc(code)}</pre><h2>Result</h2><iframe title="Result" sandbox></iframe>
-  <h2>Quick check</h2><p>${q}</p>${[...a].sort(()=>Math.random()-.5).map(o=>`<button class="opt">${o}</button>`).join("")}<p id="res" role="status"></p>
+  const {t,s,q,a,x:task}=l;
+  app.innerHTML=`<h1>${t}</h1>${s.map(([h,text,code])=>`<h2>${h}</h2><p>${text}</p>${code?`<pre>${esc(code)}</pre><p><strong>Result</strong></p><iframe title="Result of: ${h}" sandbox></iframe>`:""}`).join("")}
+  <h2>Quick check</h2><p>${q}</p>${[...a].sort(()=>Math.random()-.5).map(o=>`<button class="opt">${esc(o)}</button>`).join("")}<p id="res" role="status"></p>
   <h2>Your turn</h2><p>${task}</p><a href="https://www.programiz.com/html/online-compiler/" target="_blank" rel="noopener">Open an online HTML editor</a>
   <div class="nav"><a href="#html${i?"-"+i:""}">Previous</a><a href="#html${i+1<htmlLessons.length?"-"+(i+2):""}">${i+1<htmlLessons.length?"Next lesson":"Back to HTML lessons"}</a></div>`;
-  // photo.jpg does not exist: show the alt text without a failed request
-  app.querySelector("iframe").srcdoc=code.replace('src="photo.jpg"','src="data:,"');
+  const codes=s.map(x=>x[2]).filter(Boolean);
+  app.querySelectorAll("iframe").forEach((f,n)=>f.srcdoc=codes[n]);
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const ok=b.textContent===a[0];
-    if(ok){try{localStorage.setItem("done-html",JSON.stringify([...new Set([...d,i])]))}catch(e){} if(!d.includes(i))d.push(i);}
+    if(ok){try{localStorage.setItem("done-html2",JSON.stringify([...new Set([...d,i])]))}catch(e){} if(!d.includes(i))d.push(i);}
     document.getElementById("res").textContent=ok?"Correct. Well done.":"Not yet. Try another answer.";
   });
 }
@@ -212,28 +198,15 @@ function showPractice(){
 }
 function showDashboard(){
   const card=(name,n,total,url)=>`<div class="dashboard-card"><h2>${name}</h2><p>${n} of ${total} quizzes passed</p><progress value="${n}" max="${total}" aria-label="${name} progress"></progress><p><a href="${url}">Open ${name}</a></p></div>`;
-  app.innerHTML=`<h1>Learning dashboard</h1><p>Your progress is saved in this browser only.</p><div class="dashboard-grid">${card("C programming",readList("done").length,lessons.length,"#c")}${card("HTML",readList("done-html").length,htmlLessons.length,"#html")}</div>`;
+  app.innerHTML=`<h1>Learning dashboard</h1><p>Your progress is saved in this browser only.</p><div class="dashboard-grid">${card("C programming",readList("done").length,lessons.length,"#c")}${card("HTML",readList("done-html2").length,htmlLessons.length,"#html")}</div>`;
 }
 function showNotFound(){
   app.innerHTML=`<h1>Page not found</h1><p>There is no lesson at this address.</p><p><a class="btn" href="#">See all courses</a></p>`;
 }
-const soon={"#css":"CSS","#js":"JavaScript","#javascript":"JavaScript","#py":"Python","#python":"Python"};
-function showSoon(name){
-  app.innerHTML=`<h1>${name}: coming soon</h1><p>This course is not written yet. You can start with C or HTML today.</p><p><a href="#c">C lessons</a></p><p><a href="#html">HTML lessons</a></p>`;
-}
-function showContact(){
-  app.innerHTML=`<h1>Contact</h1><p>Found a mistake in a lesson, or something that does not work? Report it on the project's GitHub page. You need a free GitHub account.</p><p><a class="btn" href="https://github.com/Lcwebdesigner/luswa-learn/issues" target="_blank" rel="noopener">Report a problem</a></p>`;
-}
-function showTutorials(){
-  showHome();
-  const section=document.getElementById("tutorials");
-  if(section)section.scrollIntoView();
-}
-const pages={"#contact":showContact,"#tutorials":showTutorials,"#references":showReferences,"#practice":showPractice,"#dashboard":showDashboard};
+const pages={"#tutorials":showHome,"#references":showReferences,"#practice":showPractice,"#dashboard":showDashboard};
 function show(){
   const hash=location.hash;
   if(pages[hash]){scrollTo(0,0);pages[hash]();return;}
-  if(Object.hasOwn(soon,hash)){scrollTo(0,0);showSoon(soon[hash]);return;}
   if(hash&&!/^#(c|exam|certificate|[1-9]\d*|html(-[1-9]\d*)?)$/.test(hash)){showNotFound();return;}
   const n=Number(hash.replace(/^#(html-)?/,""));
   if(n>(hash.startsWith("#html")?htmlLessons:lessons).length){showNotFound();return;}
@@ -265,7 +238,7 @@ function show(){
 const homeTitle=document.title;
 function updatePage(){
   const h=app.querySelector("h1");
-  document.title=h&&!app.querySelector(".hero")?`${h.textContent} | Learn with Luswa`:homeTitle;
+  document.title=location.hash&&h?`${h.textContent} | Learn with Luswa`:homeTitle;
   app.querySelectorAll("pre").forEach(p=>p.tabIndex=0);
   document.querySelectorAll(".desktop-nav a,.mobile-menu a").forEach(a=>a.getAttribute("href")===location.hash?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
 }
@@ -277,8 +250,8 @@ const input=document.getElementById("searchInput"), results=document.getElementB
 function setMenu(open){
   menu.hidden=!open;
   menuBtn.setAttribute("aria-expanded",open);
-  menuBtn.setAttribute("aria-label",open?"Close navigation":"Open navigation");
   menuBtn.textContent=open?"✕":"☰";
+  menuBtn.setAttribute("aria-label",open?"Close navigation":"Open navigation");
 }
 function setSearch(open){
   panel.hidden=!open;
@@ -288,26 +261,16 @@ function setSearch(open){
 const plain=s=>s.replace(/&amp;/g,"&").toLowerCase();
 const searchIndex=[
   ...lessons.map((l,i)=>({title:l.t,course:"C",url:`#${i+1}`,text:plain([l.t,l.d,l.c,l.q,l.x].join(" "))})),
-  ...htmlLessons.map((l,i)=>({title:l[0],course:"HTML",url:`#html-${i+1}`,text:plain([l[0],l[1],l[2],l[3],l[5]].join(" "))})),
+  ...htmlLessons.map((l,i)=>({title:l.t,course:"HTML",url:`#html-${i+1}`,text:plain([l.t,...l.s.flat(),l.q,l.x].join(" ").replace(/&lt;/g,"<").replace(/&gt;/g,">"))})),
   {title:"C practice exam",course:"C",url:"#exam",text:"c practice exam test quiz"},
   {title:"Certificate preview",course:"C",url:"#certificate",text:"c certificate preview letter completion"}
 ];
-// Every word must start a word in the lesson (symbols such as <a or % match anywhere)
-function matchesQuery(text,query){
-  return plain(query).split(/\s+/).filter(Boolean).every(w=>/^[a-z0-9]/.test(w)
-    ?new RegExp("(^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(w.length===1?"($|[^a-z0-9])":"")).test(text)
-    :text.includes(w));
-}
-function findLessons(query){
-  if(!query.trim())return [];
-  const inTitle=x=>matchesQuery(x.title.toLowerCase(),query)?0:1;
-  return searchIndex.filter(x=>matchesQuery(`${x.course.toLowerCase()} ${x.text}`,query)).sort((a,b)=>inTitle(a)-inTitle(b));
-}
-const resultItems=found=>found.map(x=>`<li><a href="${x.url}">${x.title}<small>${x.course}</small></a></li>`).join("");
 function runSearch(){
-  const found=findLessons(input.value);
-  results.innerHTML=resultItems(found);
-  status.textContent=!input.value.trim()?"Type a topic or a piece of code.":found.length?`${found.length} result${found.length>1?"s":""}`:"No lessons match. Try another word.";
+  const words=plain(input.value).split(/\s+/).filter(Boolean);
+  const score=x=>words.every(w=>x.title.toLowerCase().includes(w))?0:1;
+  const found=words.length?searchIndex.filter(x=>words.every(w=>`${x.course.toLowerCase()} ${x.text}`.includes(w))).sort((a,b)=>score(a)-score(b)):[];
+  results.innerHTML=found.map(x=>`<li><a href="${x.url}">${x.title}<small>${x.course}</small></a></li>`).join("");
+  status.textContent=!words.length?"Type a topic or a piece of code.":found.length?`${found.length} result${found.length>1?"s":""}`:"No lessons match. Try another word.";
 }
 menuBtn.addEventListener("click",()=>{setSearch(false);setMenu(menu.hidden);});
 searchBtn.addEventListener("click",()=>setSearch(panel.hidden));
@@ -330,5 +293,4 @@ addEventListener("hashchange",()=>{
   const h=app.querySelector("h1");
   if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
 });
-// Wait for homepage-enhancement.js so the home page renders once
-addEventListener("DOMContentLoaded",()=>{show();updatePage();});
+show();updatePage();

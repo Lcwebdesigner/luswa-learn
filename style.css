@@ -129,18 +129,3 @@ button,input{font:inherit}
 .mobile-menu{max-height:calc(100vh - 66px);overflow-y:auto}
 @media(max-width:650px){.search-panel{top:66px;right:0;border-radius:0}}
 @media(max-width:360px){.site-header{padding:0 10px;gap:8px}.brand{gap:7px}.brand-name{font-size:13px}.header-actions{gap:2px}.icon-btn,.menu-toggle,.account-btn{width:38px;height:38px}}
-
-/* ===== Homepage fixes ===== */
-.topic-card[hidden]{display:none}
-.topic-card.coming{opacity:1;cursor:pointer;background:#f6f8f7;border-style:dashed}
-#app .search-wrap button{margin:0;background:var(--green-dark);color:#fff;border:0}
-#app .search-wrap button:hover{background:#056440}
-.primary-btn{background:var(--green-dark)}
-.primary-btn:hover{background:#056440}
-.hero-results{max-width:620px;margin:10px auto 0;background:#fff;color:var(--ink);border-radius:14px;padding:6px 16px;text-align:left;max-height:300px;overflow-y:auto}
-.hero-results[hidden]{display:none}
-.hero-results p{margin:8px 0;font-size:13px;color:var(--muted)}
-.hero-results ul{list-style:none;margin:0;padding:0}
-.hero-results a{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;font-weight:600}
-.hero-results small{color:var(--muted);font-weight:500}
-@media(prefers-reduced-motion:reduce){.fade-line{animation:none}}
