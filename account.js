@@ -51,20 +51,23 @@
       app.querySelector("#out").onclick = async () => { await c.auth.signOut(); account(); };
       return;
     }
-    view(`<h1>Log in or sign up</h1><form class="ac">
-      <label>Full name (sign up only, printed on your certificate)<input name="full" autocomplete="name" maxlength="80"></label>
+    const up = location.hash === "#signup";
+    view(`<div class="ac-box"><h1>${up ? "Create your account" : "Welcome back"}</h1>
+      <p>${up ? "Sign up free to take exams and earn certificates." : "Log in to continue learning."}</p>
+      <form class="ac">
+      ${up ? `<label>Full name (printed on your certificate)<input name="full" autocomplete="name" maxlength="80" required></label>` : ""}
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
-      <label>Password (8 or more characters)<input name="password" type="password" minlength="8" required></label>
-      <button value="in">Log in</button> <button value="up">Sign up</button> <button type="button" id="reset">Forgot password</button>
-      <p role="status"></p><label><input type="checkbox" name="agree"> I have read the <a href="/privacy/">privacy notice</a>. I am 18 or older, or my parent or guardian agrees (needed to sign up).</label></form>`);
+      <label>Password${up ? " (8 or more characters)" : ""}<input name="password" type="password" autocomplete="${up ? "new-password" : "current-password"}" minlength="8" required></label>
+      ${up ? `<label class="ac-agree"><input type="checkbox" name="agree" required> I have read the <a href="/privacy/">privacy notice</a>. I am 18 or older, or my parent or guardian agrees.</label>` : `<button type="button" id="reset" class="ac-link">Forgot password?</button>`}
+      <button class="ac-main">${up ? "Sign up" : "Log in"}</button>
+      <p role="status"></p></form>
+      <p class="ac-switch">${up ? `Already have an account? <a href="#account">Log in</a>` : `New here? <a href="#signup">Create an account</a>`}</p></div>`);
     const form = app.querySelector("form"), msg = app.querySelector("[role=status]");
     form.onsubmit = async e => {
       e.preventDefault();
       const f = form.elements, email = f.email.value, password = f.password.value;
-      msg.textContent = "Please wait...";
-      const up = e.submitter?.value === "up";
-      if (up && !f.agree.checked) { msg.textContent = "Tick the privacy box to sign up."; return; }
       if (up && !f.full.value.trim()) { msg.textContent = "Enter your full name."; return; }
+      msg.textContent = "Please wait...";
       const { data, error } = up
         ? await c.auth.signUp({ email, password, options: { data: { full_name: f.full.value.trim() }, emailRedirectTo: location.origin + "/" } })
         : await c.auth.signInWithPassword({ email, password });
@@ -72,7 +75,8 @@
       if (!data.session) { msg.textContent = "Check your email to confirm your account, then log in."; return; }
       next ? next() : account();
     };
-    app.querySelector("#reset").onclick = async () => {
+    const reset = app.querySelector("#reset");
+    if (reset) reset.onclick = async () => {
       const email = form.elements.email.value;
       if (!email) { msg.textContent = "Type your email first."; return; }
       const { error } = await c.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/" });
@@ -112,6 +116,11 @@
 #app .ac button,#app #out,#app #go,#app .ac-cert+button,#app form>button{padding:12px 18px;margin:6px 4px 6px 0;border:0;border-radius:7px;background:#067a4e;color:#fff;font-weight:600;cursor:pointer}
 #app .ac-list a,#app .ac-exam{display:block;padding:14px;margin:8px 0;border-radius:8px;background:#e8eaed;color:#111;text-align:center}
 #app .ac-cert{border:8px double #067a4e;background:#fff;color:#14251d;text-align:center;padding:24px 14px;margin:16px 0;overflow-wrap:anywhere}#app .ac-cert :is(h2,h3,p,b){color:#14251d}
+#app .ac-box{max-width:420px;margin:0 auto}
+#app .ac .ac-main{width:100%;margin:14px 0 0;padding:14px;font-size:16px}
+#app .ac .ac-link{display:block;margin:0 0 0 auto;padding:6px 0;background:none;color:#067a4e}
+#app .ac .ac-agree{font-weight:400;font-size:14px}
+#app .ac-switch{text-align:center}#app .ac-switch a{color:#067a4e;font-weight:600}
 @media print{.site-header,.site-footer,#app>h1,#app>button{display:none!important}}
 </style>`);
 
@@ -132,11 +141,11 @@
   const route = window.show;
   window.show = () => {
     const h = location.hash, f = h.match(/^#final-(c|html|css|js|py)$/), cert = h.match(/^#cert-([\w-]+)$/);
-    const acc = h === "#account" || /^#(access_token|error)=/.test(h);
+    const acc = h === "#account" || h === "#signup" || /^#(access_token|error)=/.test(h);
     if (!f && !cert && !acc) { route(); offer(); return; }
     if (!cfg.url || !cfg.key) return closed();
     view(`<h1>Loading...</h1>`);
     (f ? final(f[1]) : cert ? certificate(cert[1]) : account()).catch(fail);
   };
-  if (/^#(final-|cert-|account|dashboard|access_token|error=|(c|html|css|js|py)$)/.test(location.hash)) { show(); updatePage(); } else offer();
+  if (/^#(final-|cert-|account|signup|dashboard|access_token|error=|(c|html|css|js|py)$)/.test(location.hash)) { show(); updatePage(); } else offer();
 })();
