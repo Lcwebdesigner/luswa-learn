@@ -28,7 +28,7 @@
   const user = async () => (await (await db()).auth.getSession()).data.session?.user;
   const view = html => { app.innerHTML = html; scrollTo(0, 0); };
   const fail = e => view(`<h1>Something went wrong</h1><p>${safe(e.message)}</p><p><a href="#account">My account</a></p>`);
-  const closed = () => view(`<h1>Final exams</h1><p>Accounts and certificates are opening soon. Keep learning!</p><p><a href="#dashboard">My progress</a></p>`);
+  const closed = () => view(`<h1>Accounts</h1><p>Accounts and certificates are opening soon. Keep learning!</p><p><a href="#dashboard">My progress</a></p>`);
 
   async function account(next) {
     const c = await db(), u = await user();
@@ -114,6 +114,14 @@
 #app .ac-cert{border:8px double #067a4e;background:#fff;color:#14251d;text-align:center;padding:24px 14px;margin:16px 0;overflow-wrap:anywhere}#app .ac-cert :is(h2,h3,p,b){color:#14251d}
 @media print{.site-header,.site-footer,#app>h1,#app>button{display:none!important}}
 </style>`);
+
+  // Signed-in visitors see one "My account" button
+  try {
+    if (Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))) {
+      document.querySelectorAll(".auth-login").forEach(b => b.hidden = true);
+      document.querySelectorAll(".auth-signup").forEach(b => b.textContent = "My account");
+    }
+  } catch (e) {}
 
   // Offer the exam on each course page and on the dashboard
   function offer() {

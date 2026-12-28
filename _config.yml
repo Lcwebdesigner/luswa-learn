@@ -4,3 +4,4 @@ future: true
 timezone: Africa/Nairobi
 exclude:
   - README.txt
+  - SEO-REQUIREMENTS.md
