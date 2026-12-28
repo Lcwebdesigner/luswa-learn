@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CSS Syntax: free lesson with examples and a quick exercise at Learn with Luswa.">
+  <meta name="theme-color" content="#04aa6d">
+  <title>CSS Syntax | Learn with Luswa</title>
+  <link rel="canonical" href="https://learn.luswaclinton.online/css/syntax/">
+  <meta property="og:title" content="CSS Syntax | Learn with Luswa">
+  <meta property="og:description" content="CSS Syntax: free lesson with examples and a quick exercise at Learn with Luswa.">
+  <meta property="og:url" content="https://learn.luswaclinton.online/css/syntax/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+<style>
+/* HTML tutorial layout */
+#app .hx-bar{display:flex;overflow-x:auto;background:#24332d;border-radius:8px;margin-bottom:20px}
+#app .hx-bar a{color:#fff;text-decoration:none;padding:12px 18px;white-space:nowrap;font-weight:600}
+#app .hx-bar a.on{background:#04aa6d}
+#app .hx-pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 26px}
+#app .hx-pager a,#app .hx-green,#app .hx-try,#app .hx-run,#app .hx-submit,#app .hx-quiz{display:inline-block;width:auto;border:1px solid #067a4e;border-radius:7px;padding:12px 22px;background:#067a4e;color:#fff;font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+#app .hx-pager a.hx-prev{background:#fff;color:#15211c;border-color:#15211c}
+#app .hx-card{border:1px solid #dce8e1;border-radius:14px;padding:22px;margin-bottom:28px}
+#app .hx-card h2{margin-top:0}
+#app .hx-example{background:#eceff0;border-radius:8px;padding:16px;margin:16px 0 26px}
+#app .hx-example h3{margin:0 0 10px}
+#app .hx-example pre{background:#fff;color:#26322d;border:0;border-left:5px solid #04aa6d;border-radius:0;box-shadow:none;margin:0 0 14px}
+#app .hx-example pre b{color:#a52a5a;font-weight:400}
+#app .hx-example pre u{color:#9a3412;text-decoration:none}
+#app .hx-example pre i{color:#4b6b4b}
+#app .hx-editor textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;font:13px/1.6 ui-monospace,Consolas,monospace;border:1px solid #b9c8c0;border-radius:8px}
+#app .hx-editor{margin-top:16px}
+#app .hx-list{display:grid;gap:12px;margin:16px 0 28px}
+#app .hx-list a{background:#e8eaed;border-radius:8px;padding:16px;text-align:center;text-decoration:none;color:#111}
+#app .hx-exercise{background:#2b3444;color:#fff;border-radius:14px;padding:22px 18px;margin:28px 0;text-align:center}
+#app .hx-exercise h2,#app .hx-exercise p{color:#fff;margin-top:0}
+#app .hx-exercise label{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#4a5366;border-radius:7px;padding:13px;margin:8px 0;cursor:pointer;font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+#app .hx-exercise .hx-submit{margin:12px 0}
+</style><style>
+#app .hx-example pre em{color:#1565c0;font-style:normal}
+#app .cx-strip{color:#fff;text-align:center;padding:20px;text-shadow:0 1px 2px #000}
+#app .cx-mix{text-align:center;margin:16px 0}#app .cx-mix input{display:block;width:100%;max-width:320px;margin:4px auto 14px}
+#app .cx-swatch{padding:28px;color:#fff;font-family:monospace;text-shadow:0 1px 3px #000}
+#app .cx-box{text-align:center;padding:18px;background:#fbe3c2;margin:16px 0}#app .cx-box div{padding:18px}
+#app .cx-chips button{margin:4px;padding:8px 14px;border:0;border-radius:6px;background:#56607a;color:#fff;cursor:pointer}
+#app .cx-tabs button{display:block;width:100%;margin:4px 0;padding:10px;border:1px solid #ccd;border-radius:5px;background:#f1f1f1;cursor:pointer}
+</style><style>#app .hx-example pre em{color:#1565c0;font-style:normal}#app .hx-example pre b{color:#a52a5a}</style>
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Learn with Luswa home">
+      <span class="brand-mark">L<span>W</span></span>
+      <span class="brand-name">Learn with <strong>Luswa</strong></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="#tutorials">Tutorials</a><a href="#references">References</a>
+      <a href="#practice">Practice</a><a href="/blog/">Blog</a><a href="https://luswaclinton.online" target="_blank" rel="noopener">About</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn search-toggle" aria-label="Search lessons" aria-expanded="false" aria-controls="searchPanel">⌕</button>
+      <a class="account-btn" href="#dashboard" aria-label="Student dashboard">♙</a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
+    <a href="#tutorials">Tutorials</a><a href="#references">References</a>
+    <a href="#practice">Practice</a><a href="/blog/">Blog</a><a href="#dashboard">Learning dashboard</a>
+    <a href="https://luswaclinton.online" target="_blank" rel="noopener">About Luswa</a>
+  </nav>
+
+  <div class="search-panel" id="searchPanel" role="search" hidden>
+    <label for="searchInput">Search lessons</label>
+    <input id="searchInput" type="search" placeholder="Try: loop, pointer, image" autocomplete="off">
+    <p id="searchStatus" role="status"></p>
+    <ul id="searchResults"></ul>
+  </div>
+
+  <main id="app" class="app-shell" tabindex="-1"><nav class="hx-bar" aria-label="Courses"><a href="#html">HTML</a><a href="#css" class="on">CSS</a><a href="#js">JavaScript</a><a href="#py">Python</a><a href="#c">C</a><a href="#tutorials">All courses</a></nav><h1>CSS Syntax</h1><div class="hx-pager"><a class="hx-prev" href="#css-1">❮ Previous</a><a class="hx-next" href="#css-3">Next ❯</a></div>
+      <h2>Rules</h2><div>A rule has a <b>selector</b> and a block in curly braces. Each declaration is <b>property: value;</b></div><div class="hx-example"><h3>Example</h3><pre tabindex="0"><b>h1 </b>{
+  <u>color</u>: <em>teal</em>;
+  <u>font-size</u>: <em>28px</em>;
+}</pre><button type="button" class="hx-try">Try it Yourself »</button></div>
+      
+      
+      
+      
+      <div class="hx-exercise"><h2>Exercise</h2><p>What separates a property from its value?</p><label><input type="radio" name="ex" value="2"> <span>A comma</span></label><label><input type="radio" name="ex" value="1"> <span>An equals sign</span></label><label><input type="radio" name="ex" value="0"> <span>A colon</span></label><button type="button" class="hx-submit">Submit Answer »</button><p class="hx-msg" role="status"></p></div><h2>Your turn</h2><p>Add a declaration that centres the heading.</p><div class="hx-pager"><a class="hx-prev" href="#css-1">❮ Previous</a><a class="hx-next" href="#css-3">Next ❯</a></div></main>
+  <footer class="site-footer">
+    <div class="footer-brand">Learn with <strong>Luswa</strong></div>
+    <p>Learn step by step. Practise every day. Build something real.</p>
+    <div class="footer-links"><a href="https://luswaclinton.online">About</a><a href="https://luswaclinton.online">Contact</a><a href="/privacy/">Privacy</a></div>
+    <small>© <span id="year"></span> Learn with Luswa. Keep learning.</small>
+  </footer>
+
+  <script src="/html-lessons.js"></script>
+  <script>window.PAGE_HASH="#css-2";window.PAGE_TITLE="CSS Syntax | Learn with Luswa";history.replaceState(null,"",PAGE_HASH)</script>
+  <script src="/c-lessons.js"></script>
+  <script src="/script.js"></script>
+  <script src="/homepage-enhancement.js"></script>
+  <script src="/html-ui.js"></script>
+  <script src="/css-ui.js"></script>
+  <script src="/js-py-ui.js"></script>
+  <script src="/account-config.js"></script>
+  <script src="/account.js"></script>
+  <script src="/router.js"></script>
+</body>
+</html>

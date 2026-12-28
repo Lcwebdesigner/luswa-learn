@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Learn with Luswa collects, uses and protects your information.">
+  <meta name="theme-color" content="#04aa6d">
+  <title>Privacy notice | Learn with Luswa</title>
+  <link rel="canonical" href="https://learn.luswaclinton.online/privacy/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Learn with Luswa home">
+      <span class="brand-mark">L<span>W</span></span>
+      <span class="brand-name">Learn with <strong>Luswa</strong></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a href="/#tutorials">Tutorials</a><a href="/#references">References</a>
+      <a href="/#practice">Practice</a><a href="/blog/">Blog</a><a href="https://luswaclinton.online" target="_blank" rel="noopener">About</a>
+    </nav>
+    <div class="header-actions">
+      
+      <a class="account-btn" href="/#dashboard" aria-label="Student dashboard">♙</a>
+      <button type="button" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation" hidden>
+    <a href="/#tutorials">Tutorials</a><a href="/#references">References</a>
+    <a href="/#practice">Practice</a><a href="/blog/">Blog</a><a href="/#dashboard">Learning dashboard</a>
+    <a href="https://luswaclinton.online" target="_blank" rel="noopener">About Luswa</a>
+  </nav>
+
+  <div class="search-panel" id="searchPanel" role="search" hidden>
+    <label for="searchInput">Search lessons</label>
+    <input id="searchInput" type="search" placeholder="Try: loop, pointer, image" autocomplete="off">
+    <p id="searchStatus" role="status"></p>
+    <ul id="searchResults"></ul>
+  </div>
+
+  <main id="app" class="app-shell" tabindex="-1"><h1>Privacy notice</h1>
+<p>Last updated 27 December 2026. Learn with Luswa (learn.luswaclinton.online) is run by Luswa Clinton, who is responsible for the information described here.</p>
+<h2>What we collect</h2>
+<ul><li><b>Without an account:</b> your lesson progress, saved only in your browser.</li>
+<li><b>With an account:</b> your name, email, password (stored by our account provider in scrambled form), exam attempts, scores and certificates.</li></ul>
+<h2>Why we use it</h2>
+<p>To log you in, run final exams, limit attempts, issue certificates and reply to you. We do this because you ask for these services and agree to this notice. We do not sell your information or use it for advertising.</p>
+<h2>What others can see</h2>
+<p>Anyone who has your certificate code or link can see your name, the course, your score and the date. Share it only with people you want to see these.</p>
+<h2>Services we use</h2>
+<p>Supabase (accounts and exam records), GitHub Pages (hosting), Google Fonts and jsDelivr (page files). They may receive technical details such as your IP address, and may process information outside Kenya. Links to other websites follow those sites' own policies.</p>
+<h2>How long we keep it</h2>
+<p>We keep your account and certificates until you ask us to delete them. Deleting your account also removes your certificates, so their links stop working. Clearing your browser data removes saved progress.</p>
+<h2>Under 18</h2>
+<p>If you are under 18, ask a parent or guardian to agree before you create an account. A parent or guardian can ask us to delete it.</p>
+<h2>Your rights</h2>
+<p>You can ask to see, correct or delete your information, or object to how we use it. <a href="https://luswaclinton.online">Contact us</a>. You can also complain to the <a href="https://www.odpc.go.ke">Office of the Data Protection Commissioner</a>.</p></main>
+  <footer class="site-footer">
+    <div class="footer-brand">Learn with <strong>Luswa</strong></div>
+    <p>Learn step by step. Practise every day. Build something real.</p>
+    <div class="footer-links"><a href="https://luswaclinton.online">About</a><a href="https://luswaclinton.online">Contact</a><a href="/privacy/">Privacy</a></div>
+    <small>© <span id="year"></span> Learn with Luswa. Keep learning.</small>
+  </footer>
+<script>
+const b=document.querySelector(".menu-toggle"),m=document.getElementById("mobileMenu");
+b.onclick=()=>{m.hidden=!m.hidden;b.setAttribute("aria-expanded",!m.hidden)};
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
