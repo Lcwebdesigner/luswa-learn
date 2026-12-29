@@ -48,7 +48,7 @@
         const cert = certs.find(x => x.course === k);
         const n = Math.min(passed(k), TOTAL[k][1]);
         const [cls, href, note, tag] = cert ? ["done", `cert-${cert.code}`, "Certificate earned", "View"]
-          : ready(k) ? ["open", `final-${k}`, "10 questions, 30 minutes", "Start"]
+          : ready(k) ? ["open", `final-${k}`, "20 questions, 30 minutes", "Start"]
           : ["locked", `final-${k}`, `${n} of ${TOTAL[k][1]} exercises passed`, "Locked"];
         return `<a class="ac-item ac-${cls}" href="#${href}"><span class="ac-info"><b>${NAMES[k]}</b><small>${note}</small>${cls === "locked" ? `<progress value="${n}" max="${TOTAL[k][1]}"></progress>` : ""}</span><span class="ac-tag">${tag}</span></a>`;
       }).join("")}</div><button type="button" id="out">Log out</button>`);
@@ -91,7 +91,7 @@
   async function final(k) {
     if (!ready(k)) return view(`<h1>${NAMES[k]} final exam</h1><p>Pass all ${TOTAL[k][1]} lesson exercises first. You have passed ${passed(k)}.</p><p><a href="#${k}">Go to lessons</a></p>`);
     if (!await user()) return account(() => final(k));
-    view(`<h1>${NAMES[k]} final exam</h1><p>10 questions, 30 minutes. You need 7 to pass. You get 3 attempts a day.</p><button type="button" id="go">Start exam</button>`);
+    view(`<h1>${NAMES[k]} final exam</h1><p>20 questions, 30 minutes. You need 14 to pass. You get 3 attempts a day.</p><button type="button" id="go">Start exam</button>`);
     app.querySelector("#go").onclick = async e => {
       e.target.disabled = true;
       try {
@@ -102,24 +102,83 @@
           const answers = Object.fromEntries(x.questions.map(q => [q.id, app.querySelector(`input[name=q${q.id}]:checked`).value]));
           try {
             const r = await call("submit_exam", { p_attempt: x.attempt, p_answers: answers });
-            view(`<h1>You scored ${r.score} of 10</h1>${r.passed ? `<p>Congratulations, you passed.</p><p><a href="#cert-${r.code}">View your certificate</a></p>` : `<p>You need 7. Review the lessons and try again.</p><p><a href="#${k}">Back to lessons</a></p>`}`);
+            view(`<h1>You scored ${r.score} of 20</h1>${r.passed ? `<p>Congratulations, you passed.</p><p><a href="#cert-${r.code}">View your certificate</a></p>` : `<p>You need 14. Review the lessons and try again.</p><p><a href="#${k}">Back to lessons</a></p>`}`);
           } catch (err) { app.querySelector("[role=status]").textContent = err.message; }
         };
       } catch (err) { fail(err); }
     };
   }
 
+  const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); no(); }; document.head.append(s); });
+
   async function certificate(code) {
     const x = await call("verify_certificate", { p_code: code });
     if (!x) return view(`<h1>Certificate not found</h1><p>No certificate has the code ${safe(code)}.</p>`);
-    view(`<h1>Verified certificate</h1><div class="ac-cert"><p><b>Learn with Luswa</b></p><h2>Certificate of Completion</h2><p>This certifies that</p><h3>${safe(x.name)}</h3><p>passed the <b>${NAMES[x.course]}</b> final exam with ${x.score} out of 10.</p><p>${safe(x.date)}</p><p>Code: ${safe(x.code)}<br>Verify: ${location.origin}/#cert-${safe(x.code)}</p></div><button type="button" onclick="print()">Print or save as PDF</button>`);
+    const url = `${location.origin}/#cert-${x.code}`;
+    const date = new Date(x.date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    view(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
+      <style>${CERT_CSS}</style>
+      <p class="lw-ok">&#10003; Verified certificate</p>
+      <div class="lw-cert"><div class="lw-frame">
+        <div class="lw-brand"><span>LW</span>Learn with <b>Luswa</b></div>
+        <div><div class="lw-title">CERTIFICATE</div><div class="lw-sub">OF COMPLETION</div></div>
+        <div class="lw-text">This is to certify that</div>
+        <div class="lw-name${String(x.name).length > 28 ? " lw-long" : ""}">${safe(x.name)}</div>
+        <div class="lw-text">has successfully passed the final examination for the course</div>
+        <div class="lw-course">${safe(NAMES[x.course] || x.course)}</div>
+        <div class="lw-facts">Score <b>${safe(x.score)}/${safe(x.total || 10)}</b><i></i>Issued <b>${safe(date)}</b></div>
+        <div class="lw-foot">
+          <div class="lw-sign"><div class="lw-line"></div><b>Learn with Luswa</b></div>
+          <div class="lw-qr"><div id="qr"></div><small>Scan to verify</small></div>
+          <div class="lw-id"><small>Certificate ID</small><b>${safe(x.code)}</b><a href="${safe(url)}">${safe(url.replace(/^https?:\/\//, ""))}</a></div>
+        </div>
+      </div></div>
+      <button type="button" id="print" disabled>Preparing...</button>
+      <p class="lw-hint" role="status">In the print window choose A4, Landscape and Save as PDF.</p>`);
+    const btn = app.querySelector("#print"), box = app.querySelector("#qr");
+    btn.onclick = () => print();
+    try {
+      if (!window.qrcode) await load("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js");
+      const q = window.qrcode(0, "M"); q.addData(url); q.make();
+      box.innerHTML = q.createSvgTag({ cellSize: 4, margin: 8, scalable: true });
+    } catch (e) {
+      app.querySelector(".lw-hint").textContent = "The QR code could not load. Reload before printing.";
+    }
+    try { await document.fonts.ready; } catch (e) {}
+    btn.disabled = false; btn.textContent = "Print or save as PDF";
   }
+
+  const CERT_CSS = `
+.lw-ok{text-align:center;font-weight:600;color:#0a9560}
+.lw-cert{container-type:inline-size;width:100%;max-width:1000px;aspect-ratio:297/210;margin:12px auto;background:#fffdf8;color:#1d2b25;color-scheme:only light;border:1.4cqw solid #0b4d3a;box-sizing:border-box;padding:.9cqw;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
+.lw-cert *{margin:0;padding:0;box-sizing:border-box;line-height:1.3;max-width:none}
+.lw-frame{height:100%;border:.25cqw solid #b8924a;outline:.1cqw solid #b8924a;outline-offset:-.8cqw;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:2.8cqw 6cqw 2.4cqw!important;font-family:system-ui,sans-serif}
+.lw-brand{display:flex;align-items:center;gap:.9cqw;font-size:2cqw;font-weight:600}.lw-brand span{background:#0b4d3a;color:#fff;border-radius:.7cqw;padding:.5cqw .8cqw!important;font-weight:700}.lw-brand b{color:#0b4d3a}
+.lw-title,.lw-name,.lw-course{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;color:#0b4d3a}
+.lw-title{font-size:6cqw;letter-spacing:.9cqw;line-height:1!important}.lw-sub{font-size:1.6cqw;letter-spacing:.7cqw;color:#8a6a2c;margin-top:.5cqw!important}
+.lw-text{font-size:1.6cqw;color:#55635d}
+.lw-name{font-size:5.8cqw;font-style:italic;color:#14251d;border-bottom:.15cqw solid #b8924a;min-width:60%;width:fit-content;max-width:100%!important;padding:0 2cqw!important;overflow-wrap:anywhere;line-height:1.15!important}.lw-long{font-size:4cqw}
+.lw-course{font-size:3.6cqw}
+.lw-facts{display:flex;align-items:center;gap:.8cqw;font-size:1.5cqw}.lw-facts i{width:.6cqw;height:.6cqw;background:#b8924a;transform:rotate(45deg);margin:0 1cqw!important}
+.lw-foot{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:2cqw}
+.lw-foot small{display:block;font-size:1.15cqw;color:#55635d}.lw-foot b{display:block;font-size:1.5cqw}
+.lw-line{border-bottom:.12cqw solid #1d2b25;height:4cqw;margin-bottom:.5cqw!important}
+.lw-qr #qr{width:10cqw;height:10cqw;margin:0 auto!important;background:#fff}.lw-qr svg{width:100%;height:100%;display:block}
+.lw-id a{display:block;font-size:1cqw;color:#0b4d3a;overflow-wrap:anywhere;text-decoration:none}
+#app #print{display:block;margin:12px auto;padding:13px 22px;border:0;border-radius:8px;background:#067a4e;color:#fff;font-weight:600}
+.lw-hint{text-align:center;font-size:13px;opacity:.75}
+@page{size:A4 landscape;margin:0}
+@media print{
+html,body{margin:0!important;padding:0!important;background:#fff!important;min-height:0!important}
+body *:not(:has(.lw-cert)):not(.lw-cert):not(.lw-cert *){display:none!important}
+body :has(.lw-cert){display:block!important;margin:0!important;padding:0!important;border:0!important;width:auto!important;max-width:none!important;min-height:0!important;animation:none!important;transform:none!important}
+.lw-cert{width:297mm!important;height:209.5mm!important;max-width:none!important;aspect-ratio:auto;margin:0!important;break-inside:avoid}
+}`;
 
   document.head.insertAdjacentHTML("beforeend", `<style>
 #app .ac label{display:block;margin:12px 0;font-weight:600}#app .ac input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #aabdb3;border-radius:8px;font-size:16px}
-#app .ac button,#app #out,#app #go,#app .ac-cert+button,#app form>button{padding:12px 18px;margin:6px 4px 6px 0;border:0;border-radius:7px;background:#067a4e;color:#fff;font-weight:600;cursor:pointer}
+#app .ac button,#app #out,#app #go,#app form>button{padding:12px 18px;margin:6px 4px 6px 0;border:0;border-radius:7px;background:#067a4e;color:#fff;font-weight:600;cursor:pointer}
 #app .ac-exam{display:block;padding:14px;margin:8px 0;border-radius:8px;background:#e8eaed;color:#111;text-align:center}
-#app .ac-cert{border:8px double #067a4e;background:#fff;color:#14251d;text-align:center;padding:24px 14px;margin:16px 0;overflow-wrap:anywhere}#app .ac-cert :is(h2,h3,p,b){color:#14251d}
 #app .ac-box{max-width:420px;margin:0 auto}
 #app .ac .ac-main{width:100%;margin:14px 0 0;padding:14px;font-size:16px}
 #app .ac .ac-link{display:block;margin:0 0 0 auto;padding:6px 0;background:none;color:#067a4e}
@@ -137,7 +196,6 @@
 #app fieldset label{display:flex;gap:10px;align-items:center;margin:8px 0;padding:12px;border:1px solid rgba(128,128,128,.3);border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
 #app fieldset input{accent-color:#067a4e;flex:none}
 #app fieldset label:has(input:checked){border-color:#0a9560;background:rgba(10,149,96,.12)}
-@media print{.site-header,.site-footer,#app>h1,#app>button{display:none!important}}
 </style>`);
 
   // Signed-in visitors see one "My account" button

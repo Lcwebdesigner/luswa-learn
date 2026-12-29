@@ -23,11 +23,41 @@ const exam=[
 ["With a pointer to a struct, how do you reach a member?","-&gt;","::","#"],
 ["What does malloc() return if it fails?","NULL","-1","An empty string"],
 ["What must you call after using malloc() memory?","free()","fclose()","exit()"],
-["Which fopen mode adds to the end of a file?","a","r","w"]
+["Which fopen mode adds to the end of a file?","a","r","w"],
+["Which symbol starts a single-line comment?","//","#","--"],
+["Which function reads formatted input?","scanf()","printf()","puts()"],
+["Which format prints a float?","%f","%d","%c"],
+["Which format prints a character?","%c","%s","%d"],
+["Which format prints a string?","%s","%c","%f"],
+["What does int main() usually return on success?","0","1","-1"],
+["Which keyword makes a variable read-only?","const","static","fixed"],
+["Which is a valid variable name?","total_1","1total","total-1"],
+["What does ++ do?","Adds 1","Subtracts 1","Doubles the value"],
+["Which operator means logical AND?","&amp;&amp;","&amp;","and then"],
+["Which operator means logical NOT?","!","~=","not="],
+["What is the value of 10 % 3?","1","3","0"],
+["Which statement chooses between many constant cases?","switch","for","goto"],
+["What does continue do in a loop?","Skips to the next round","Leaves the loop","Ends the program"],
+["Which part of a switch runs when no case matches?","default","else","other"],
+["How many times does for(i=0;i&lt;4;i++) run?","4","3","5"],
+["Which header declares strlen()?","string.h","stdio.h","math.h"],
+["What does strlen(\"code\") return?","4","5","3"],
+["Which function copies a string?","strcpy()","strcmp()","strcat()"],
+["Which function joins one string onto another?","strcat()","strchr()","strlen()"],
+["What is a function prototype?","A declaration before use","A test run","A kind of loop"],
+["How are int arguments passed to functions?","By value","By name","By file"],
+["What is a local variable's scope?","The block where it is declared","The whole program","Every file"],
+["Which keyword defines a structure?","struct","class","record"],
+["How do you reach a member of a struct variable?","With a dot (.)","With a colon (:)","With a slash (/)"],
+["Which operator gives the size of a type?","sizeof","length","size.of"],
+["Which header declares malloc()?","stdlib.h","stdio.h","memory.h"],
+["Which function opens a file?","fopen()","open.file()","fread()"],
+["Which function closes a file?","fclose()","free()","close.file()"],
+["What does fopen() return if it fails?","NULL","0.5","The file name"]
 ];
 function showExam(){
   const qs=exam.map(([q,...a])=>({q,right:a[0],opts:[...a].sort(()=>Math.random()-.5)}));
-  app.innerHTML=`<h1>Practice exam</h1><p>20 questions. You need 14 correct (70%) to pass. This is practice only and gives no certificate.</p>`+
+  app.innerHTML=`<h1>Practice exam</h1><p>${qs.length} questions. You need ${Math.ceil(qs.length*.7)} correct (70%) to pass. This is practice only and gives no certificate.</p>`+
   qs.map((x,n)=>`<fieldset><legend>${n+1}. ${x.q}</legend>${x.opts.map(o=>`<label><input type="radio" name="q${n}" value="${x.opts.indexOf(o)}"> ${o}</label>`).join("")}<p id="f${n}"></p></fieldset>`).join("")+
   `<button id="finish">Check my score</button><p id="score" role="status"></p><p><a href="#c">Back to lessons</a></p>`;
   const btn=document.getElementById("finish"), msg=document.getElementById("score");
@@ -42,7 +72,7 @@ function showExam(){
       document.getElementById("f"+n).innerHTML=ok?"Correct":"Wrong. Answer: "+x.right;
     });
     app.querySelectorAll("input").forEach(i=>i.disabled=true);
-    msg.textContent=`You scored ${score} of 20. ${score>=14?"You passed.":"Review the lessons and try again."}`;
+    msg.textContent=`You scored ${score} of ${qs.length}. ${score>=Math.ceil(qs.length*.7)?"You passed.":"Review the lessons and try again."}`;
     btn.textContent="Try again"; btn.dataset.done=1;
   };
 }
