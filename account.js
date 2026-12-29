@@ -46,7 +46,11 @@
       const certs = await call("my_certificates");
       view(`<h1>My account</h1><p>${safe(u.user_metadata?.full_name || u.email)}</p><h2>Final exams</h2><div class="ac-list">${Object.keys(NAMES).map(k => {
         const cert = certs.find(x => x.course === k);
-        return cert ? `<a href="#cert-${cert.code}">${NAMES[k]}: view certificate</a>` : `<a href="#final-${k}">${NAMES[k]}: ${ready(k) ? "take the exam" : `locked (${passed(k)} of ${TOTAL[k][1]} exercises)`}</a>`;
+        const n = Math.min(passed(k), TOTAL[k][1]);
+        const [cls, href, note, tag] = cert ? ["done", `cert-${cert.code}`, "Certificate earned", "View"]
+          : ready(k) ? ["open", `final-${k}`, "10 questions, 30 minutes", "Start"]
+          : ["locked", `final-${k}`, `${n} of ${TOTAL[k][1]} exercises passed`, "Locked"];
+        return `<a class="ac-item ac-${cls}" href="#${href}"><span class="ac-info"><b>${NAMES[k]}</b><small>${note}</small>${cls === "locked" ? `<progress value="${n}" max="${TOTAL[k][1]}"></progress>` : ""}</span><span class="ac-tag">${tag}</span></a>`;
       }).join("")}</div><button type="button" id="out">Log out</button>`);
       app.querySelector("#out").onclick = async () => { await c.auth.signOut(); account(); };
       return;
@@ -114,13 +118,25 @@
   document.head.insertAdjacentHTML("beforeend", `<style>
 #app .ac label{display:block;margin:12px 0;font-weight:600}#app .ac input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box;padding:12px;border:1px solid #aabdb3;border-radius:8px;font-size:16px}
 #app .ac button,#app #out,#app #go,#app .ac-cert+button,#app form>button{padding:12px 18px;margin:6px 4px 6px 0;border:0;border-radius:7px;background:#067a4e;color:#fff;font-weight:600;cursor:pointer}
-#app .ac-list a,#app .ac-exam{display:block;padding:14px;margin:8px 0;border-radius:8px;background:#e8eaed;color:#111;text-align:center}
+#app .ac-exam{display:block;padding:14px;margin:8px 0;border-radius:8px;background:#e8eaed;color:#111;text-align:center}
 #app .ac-cert{border:8px double #067a4e;background:#fff;color:#14251d;text-align:center;padding:24px 14px;margin:16px 0;overflow-wrap:anywhere}#app .ac-cert :is(h2,h3,p,b){color:#14251d}
 #app .ac-box{max-width:420px;margin:0 auto}
 #app .ac .ac-main{width:100%;margin:14px 0 0;padding:14px;font-size:16px}
 #app .ac .ac-link{display:block;margin:0 0 0 auto;padding:6px 0;background:none;color:#067a4e}
 #app .ac .ac-agree{font-weight:400;font-size:14px}
 #app .ac-switch{text-align:center}#app .ac-switch a{color:#067a4e;font-weight:600}
+#app .ac-list{display:grid;gap:12px;margin:16px 0 24px}
+#app .ac-item{display:flex;align-items:center;gap:12px;padding:16px;border:1.5px solid rgba(128,128,128,.3);border-radius:14px;color:inherit;text-decoration:none}
+#app .ac-open,#app .ac-done{border-color:#0a9560;background:rgba(10,149,96,.09)}
+#app .ac-info{flex:1;display:grid;gap:4px}#app .ac-info b{font-size:17px}#app .ac-info small{font-size:13px;opacity:.75}
+#app .ac-info progress{width:100%;height:6px;accent-color:#0a9560}
+#app .ac-tag{padding:7px 14px;border-radius:999px;background:#067a4e;color:#fff;font-size:13px;font-weight:600}
+#app .ac-locked .ac-tag{background:rgba(128,128,128,.25);color:inherit}
+#app fieldset{margin:16px 0;padding:14px;border:1.5px solid rgba(128,128,128,.3);border-radius:14px;min-width:0}
+#app legend{padding:0 6px;font-weight:600}
+#app fieldset label{display:flex;gap:10px;align-items:center;margin:8px 0;padding:12px;border:1px solid rgba(128,128,128,.3);border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
+#app fieldset input{accent-color:#067a4e;flex:none}
+#app fieldset label:has(input:checked){border-color:#0a9560;background:rgba(10,149,96,.12)}
 @media print{.site-header,.site-footer,#app>h1,#app>button{display:none!important}}
 </style>`);
 
